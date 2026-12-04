@@ -337,7 +337,7 @@ Editorial surfaces have no box shadows. Depth comes from the real alpha portrait
 
 **The Open Surface Rule.** Keep journal previews and experience groups flat. Tonal fields, the portrait silhouette and fine rules supply depth; reserve the sheet shadow for the functional modal.
 
-Color, border and disclosure-chevron transitions use (180ms) with cubic-bezier(0.2, 0.7, 0.2, 1). The sheet opens over (500ms) and closes over (300ms). Reduced-motion preference disables animation, transitions and smooth scrolling. There is no autonomous entrance sequence.
+Color, border and disclosure-chevron transitions use (180ms) with cubic-bezier(0.2, 0.7, 0.2, 1). The sheet opens over (500ms) and closes over (300ms). Content blocks fade up through CSS scroll-driven animations (`animation-timeline: view()`), and articles show a scroll-driven reading-progress bar; browsers without support show content statically. The hero role line cycles once (under 5s) and settles. Reduced-motion preference disables all of these, plus transitions and smooth scrolling.
 
 ## Shapes
 
@@ -373,7 +373,7 @@ The publication name uses Baskervville above a small Hanken byline. Desktop link
 
 Native details/summary elements show supplied role details, with a minimum summary target (44px), inline SVG chevron rotating when open, underline hover and visible focus. Organisation headings and role titles use Hanken. Fourteen roles are grouped by organisation on the About page. Their content is supplied profile material.
 
-No form inputs or submission states are implemented; contact uses email and LinkedIn links.
+The Speaking page has a native booking form: pill checkboxes and radios for topics and format, labelled inputs, and a submit that opens a pre-filled email (no backend yet). Contact uses email and LinkedIn links.
 
 ## Do's and Don'ts
 

@@ -192,3 +192,35 @@ export const experience: ExperienceOrganisation[] = [
     }],
   },
 ];
+
+// Groups the organisations above into career chapters for the About timeline.
+export const chapters = [
+  {
+    id: "global-goals",
+    label: "Sustainability & global goals",
+    years: "2025 – Present",
+    summary: "Advising on the SDGs, speaking on food and sustainability, and building ESG practice.",
+    organisations: ["united-nations", "ted-conferences", "depd", "sustainability-ph"],
+  },
+  {
+    id: "growth",
+    label: "Founder, growth & mentorship",
+    years: "2023 – Present",
+    summary: "Founding TeamViser Co., growing The Green Earth Group and mentoring Filipino entrepreneurs.",
+    organisations: ["teamviser", "green-earth-group", "go-negosyo", "glg"],
+  },
+  {
+    id: "foundations",
+    label: "Foundations in healthcare",
+    years: "2012 – 2017",
+    summary: "Healthcare sales and key accounts at Pfizer and AstraZeneca, after early work in operations research.",
+    organisations: ["pfizer", "astrazeneca", "rise-lending"],
+  },
+].map((chapter) => ({
+  ...chapter,
+  organisations: chapter.organisations.map((id) => {
+    const organisation = experience.find((item) => item.id === id);
+    if (!organisation) throw new Error(`Unknown organisation: ${id}`);
+    return organisation;
+  }),
+}));

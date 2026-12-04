@@ -41,3 +41,16 @@ The latest instruction “lets use that at inspiration instead bro” replaces t
 ## Open Decisions
 
 Preferred public display name, final biography and article copy, publication cadence, project evidence, and the production domain remain unconfirmed.
+
+### Decisions (Dec 2026 UI/UX upgrade)
+
+- The client's brief (her own words): minimalist, sophisticated, warm and purpose-driven; professional but not too corporate. Personal brand around entrepreneurship, business strategy, sustainability, mentorship and thought leadership. Platform for insights, advocacies, speaking engagements, projects and collaborations — an evolving digital space.
+- Education (Ateneo MBA, Universidad de Santa Isabel nursing) and two honours (Nestlé Brand Messaging Champion 2022 & 2023, CDM Certified Digital Marketing Professional 2020) come from supplied LinkedIn screenshots. LinkedIn lists 14 honours and 3 education entries; only these were supplied.
+- No third-party logos (UN, TED/TEDx, Pfizer, Nestlé, Ateneo): UN emblem use is legally restricted and TED rules forbid endorsement-style use. Organisations appear as serif text. Her own ventures' logos (TeamViser Co., The Green Earth Group) are fine once supplied.
+- The speaking booking form opens a pre-filled mailto. Replace with a server action + Resend once an email account in the client's name exists.
+- Insights search is deferred until there are roughly 10+ articles.
+- Have the client confirm the homepage career summary ("From healthcare to purposeful growth") before launch.
+
+### Assets requested from the client
+
+6–10 high-res photos (TEDx stage, mentoring/workshops, venture work, candid, one wide landscape); TEDx talk video link; TeamViser Co. and Green Earth Group logos and colours; 2–3 testimonials with name, title and permission; 2–3 real articles (LinkedIn posts work); preferred public name; remaining honours and education.

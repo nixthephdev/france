@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import franceCutout from "../../public/images/france-portrait-cutout.png";
 import franceEvent from "../../public/images/france-asean-event.jpg";
-import { articles, topics } from "@/lib/site-content";
+import { RoleCycle } from "@/components/role-cycle";
+import { articles, highlights, topics } from "@/lib/site-content";
 
 export default function Home() {
   return (
@@ -12,10 +13,15 @@ export default function Home() {
         <div className="hero-backdrop" aria-hidden="true" />
         <div className="hero-inner shell">
           <div className="hero-introduction">
+            <p className="hero-kicker">
+              Olga France Blas-Obias
+              <span className="hero-kicker-divider" aria-hidden="true" />
+              <RoleCycle roles={["Entrepreneur", "Strategic mentor", "TEDx speaker", "Sustainability advisor"]} />
+            </p>
             <h1 id="hero-title">Growing businesses,<br />people and purpose.</h1>
-            <p>A personal perspective on business, thoughtful leadership and a more sustainable future.</p>
+            <p>Entrepreneur, mentor and sustainability advisor sharing ideas on business, thoughtful leadership and a more sustainable future.</p>
             <div className="hero-actions">
-              <Link className="reading-button" href="/insights">Read insights</Link>
+              <Link className="reading-button" href="/insights">Read insights<ArrowRight size={18} aria-hidden="true" /></Link>
               <Link className="hero-about-link" href="/about">Meet France<ArrowUpRight size={18} aria-hidden="true" /></Link>
             </div>
           </div>
@@ -25,15 +31,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="topics-section shell" aria-labelledby="topics-title">
-        <h2 id="topics-title">Ideas to explore</h2>
-        <nav className="topic-index" aria-label="Explore insights by topic">
-          {topics.map((topic) => (
-            <Link key={topic.slug} href={"/insights?topic=" + topic.slug}>
-              {topic.label}<ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+      <section className="highlights-band" aria-label="Current roles">
+        <ul className="highlights-list shell">
+          {highlights.map((item) => (
+            <li key={item.label}>
+              <span className="highlight-label" translate="no">{item.label}</span>
+              <span className="highlight-detail">{item.detail}</span>
+            </li>
           ))}
-        </nav>
+        </ul>
+      </section>
+
+      <section className="pillars-section shell section-space" aria-labelledby="pillars-title">
+        <div className="pillars-introduction">
+          <h2 id="pillars-title">What France champions.</h2>
+          <p>Four threads run through everything France builds, advises and writes about.</p>
+        </div>
+        <ol className="pillar-grid">
+          {topics.map((topic, index) => (
+            <li key={topic.slug}>
+              <Link className="pillar" href={"/insights?topic=" + topic.slug}>
+                <span className="pillar-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{topic.label}</h3>
+                <p>{topic.description}</p>
+                <span className="pillar-link">Explore<ArrowRight size={16} aria-hidden="true" /></span>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="journal-section shell section-space" id="journal" aria-labelledby="insights-title">
@@ -47,8 +72,8 @@ export default function Home() {
           <div className="journal-grid">
             {articles.map((article) => (
               <article className="journal-preview" key={article.slug}>
-                <h3><Link href={"/insights/" + article.slug}>{article.title}</Link></h3>
                 <p className="journal-category">{article.category}</p>
+                <h3><Link href={"/insights/" + article.slug}>{article.title}</Link></h3>
                 <p className="journal-summary">{article.summary}</p>
                 <Link className="text-link" href={"/insights/" + article.slug}>
                   Read preview<ArrowRight size={17} aria-hidden="true" />
@@ -60,7 +85,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-conversations shell" aria-labelledby="conversations-title">
+      <section className="home-conversations shell" aria-labelledby="story-title">
         <figure className="conversation-figure">
           <div className="conversation-photo-frame">
             <Image src={franceEvent} alt="France at an ASEAN event, standing beside a row of national flags" fill sizes="(max-width: 720px) 90vw, 48vw" className="conversation-photo" />
@@ -68,13 +93,12 @@ export default function Home() {
           <figcaption>France at an ASEAN event.</figcaption>
         </figure>
         <div className="conversation-copy">
-          <h2 id="conversations-title">Good ideas grow through conversation.</h2>
-          <p>Speaking, mentorship and shared perspectives on entrepreneurship, sustainability and purposeful growth.</p>
-          <Link className="text-link" href="/speaking">Speaking & mentorship<ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <div className="conversation-background">
-            <h3>The experience behind the ideas.</h3>
-            <p>Explore France’s professional background and the work that shapes her perspective.</p>
-            <Link className="text-link" href="/about#experience">Discover her background<ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <h2 id="story-title">From healthcare to purposeful growth.</h2>
+          <p>France began as a registered nurse, built her career in healthcare sales and accounts at AstraZeneca and Pfizer, and was twice named Nestlé’s Brand Messaging Champion.</p>
+          <p>Today she founds, mentors and advises: helping businesses grow in ways that are good for people and the planet.</p>
+          <div className="conversation-links">
+            <Link className="text-link" href="/about#experience">Her full background<ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link className="text-link" href="/speaking">Speaking & mentorship<ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
@@ -83,7 +107,7 @@ export default function Home() {
         <div className="invitation-inner shell">
           <div>
             <h2 id="home-contact-title">Let’s keep the conversation going.</h2>
-            <p>An idea, a speaking invitation, or a possibility to explore.</p>
+            <p>An idea, a speaking invitation, or a collaboration to explore.</p>
           </div>
           <Link className="reading-button" href="/contact">Get in touch<ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
