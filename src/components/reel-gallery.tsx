@@ -11,7 +11,7 @@ export function ReelGallery({ id = "reels" }: { id?: string }) {
         </div>
         <div className="reel-grid">
           {reels.map(reel => (
-            <figure className="reel-figure" key={reel.id}>
+            <figure className="reel-figure" id={`${id}-${reel.id}`} key={reel.id}>
               <ReelPlayer {...reel} descriptionId={`${id}-${reel.id}-description`} />
               <figcaption>
                 <h3>{reel.title}</h3>

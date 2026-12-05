@@ -21,32 +21,127 @@ export const navigation = [
 ];
 
 export const topics = [
-  { label: "Entrepreneurship", slug: "entrepreneurship" },
-  { label: "Business strategy", slug: "business-strategy" },
-  { label: "Sustainability", slug: "sustainability" },
-  { label: "Mentorship", slug: "mentorship" },
+  {
+    label: "Entrepreneurship",
+    slug: "entrepreneurship",
+    description: "Helping founders and MSMEs turn ideas into businesses that last.",
+  },
+  {
+    label: "Business strategy",
+    slug: "business-strategy",
+    description: "Growth roadmaps that serve the business, its people and its community.",
+  },
+  {
+    label: "Sustainability",
+    slug: "sustainability",
+    description: "Bringing global goals into everyday decisions about food, health and business.",
+  },
+  {
+    label: "Mentorship",
+    slug: "mentorship",
+    description: "Shared learning and honest conversations that help people grow.",
+  },
 ];
 
-export const focusAreas = [
+// Highlights drawn from the supplied LinkedIn Experience screenshots.
+export const highlights = [
+  { label: "United Nations", detail: "Sustainability Honorary Advisor" },
+  { label: "TEDx", detail: "Speaker, TEDxRizalStreetYouth" },
+  { label: "TeamViser Co.", detail: "Founder" },
+  { label: "Go Negosyo", detail: "Strategic Mentor" },
+];
+
+// From the supplied LinkedIn Education screenshot (two of three entries visible).
+export const education = [
   {
-    number: "01",
-    title: "Entrepreneurship & strategy",
-    description:
-      "Turning ideas into purposeful directions for business and growth.",
+    school: "Ateneo Graduate School of Business",
+    degree: "Master of Business Administration",
+    years: "2016 – Present",
   },
   {
-    number: "02",
-    title: "Sustainability & advocacy",
-    description:
-      "Exploring how progress can serve people, communities, and the planet.",
-  },
-  {
-    number: "03",
-    title: "Mentorship & leadership",
-    description:
-      "Making space for shared learning, thoughtful leadership, and new possibilities.",
+    school: "Universidad de Santa Isabel",
+    degree: "Bachelor's Degree, Registered Nursing",
+    years: "2007 – 2011",
   },
 ];
+
+// Two of fourteen honours visible on the supplied LinkedIn screenshot.
+export const honors = [
+  {
+    title: "Nestlé Brand Messaging Champion",
+    issuer: "Nestlé",
+    year: "2022 & 2023",
+    detail:
+      "Highest score in delivering the right message and brand content to key stakeholders, two years running.",
+  },
+  {
+    title: "Certified Digital Marketing Professional",
+    issuer: "CDM",
+    year: "2020",
+    detail: "Marketing analytics.",
+  },
+];
+
+// Summarised from the supplied experience descriptions in experience.ts.
+export const ventures = [
+  {
+    name: "TeamViser Co.",
+    role: "Founder · Since 2024",
+    description:
+      "A consulting practice guiding individuals and entrepreneurs toward purpose-driven careers, with business health assessments, growth roadmaps and hands-on mentorship.",
+  },
+  {
+    name: "The Green Earth Group",
+    role: "Chief Growth Partner · Since 2024",
+    description:
+      "A purpose-driven collective promoting healthier living and sustainable growth through plant-based food, farm-to-table systems and community initiatives.",
+  },
+];
+
+// The SDGs named in her United Nations advisory role description.
+export const advocacies = [
+  {
+    goal: 3,
+    color: "#4c9f38",
+    title: "Good health and well-being",
+    description: "Connecting nutrition, everyday food choices and long-term health.",
+  },
+  {
+    goal: 12,
+    color: "#bf8b2e",
+    title: "Responsible consumption and production",
+    description: "Helping businesses make practical, lower-impact choices.",
+  },
+  {
+    goal: 13,
+    color: "#3f7e44",
+    title: "Climate action",
+    description: "Turning international frameworks into local, on-the-ground action.",
+  },
+];
+
+export const programmes = [
+  {
+    name: "Learn2Lead Sustainability, Cohort 5",
+    organisation: "Sustainability PH",
+    description: "A 10-week sustainability and ESG leadership programme in the Philippine context.",
+  },
+  {
+    name: "Go Negosyo mentorship",
+    organisation: "Go Negosyo",
+    description: "Mentoring Filipino MSMEs on sustainable business models, branding and financial literacy.",
+  },
+  {
+    name: "SDG stakeholder collaboration",
+    organisation: "Department of Economy, Planning, and Development",
+    description: "Cross-sector work supporting the Sustainable Development Goals and inclusive growth.",
+  },
+];
+
+export function readingMinutes(paragraphs: string[]) {
+  const words = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
 
 // Illustrative editorial drafts, not published articles or statements by France.
 export const articles = [
@@ -87,5 +182,3 @@ export const articles = [
     ],
   },
 ];
-
-export const insightConcepts = articles;

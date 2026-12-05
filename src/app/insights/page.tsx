@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
-import { articles, topics } from "@/lib/site-content";
+import { articles, readingMinutes, topics } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Insights — Editorial previews",
@@ -102,6 +102,7 @@ async function FilteredInsights({ searchParams }: InsightsPageProps) {
             </div>
             <p className="article-meta">
               {article.category} / Editorial preview
+              <span>{readingMinutes(article.body)} min read</span>
             </p>
           </article>
         ))}

@@ -377,7 +377,7 @@ Editorial surfaces have no box shadows. Depth comes from the real alpha portrait
 
 **The Open Surface Rule.** Keep journal previews and experience groups flat. Tonal fields, the portrait silhouette and fine rules supply depth; reserve shadows for the functional modal and reel play control.
 
-Color, border and disclosure-chevron transitions use (180ms) with cubic-bezier(0.2, 0.7, 0.2, 1). The sheet opens over (500ms) and closes over (300ms). Reduced-motion preference disables animation, transitions and smooth scrolling. There is no autonomous entrance sequence.
+Color, border and disclosure-chevron transitions use (180ms) with cubic-bezier(0.2, 0.7, 0.2, 1). The sheet opens over (500ms) and closes over (300ms). Content blocks fade up through CSS scroll-driven animations (`animation-timeline: view()`), and articles show a scroll-driven reading-progress bar; browsers without support show content statically. The hero role line cycles once (under 5s) and settles. Reduced-motion preference disables all of these, plus transitions and smooth scrolling.
 
 ## Shapes
 
@@ -425,7 +425,9 @@ Starting a video pauses every other video in the section. Effect cleanup pauses 
 
 About places the two-photo album after professional experience, separated by a fine top rule. Summit and running-track photographs use rounded portrait windows, object-fit cover, meaningful alt text and factual captions below. These are ordinary figures, without a carousel, zoom or lightbox. Home uses the separate Go Negosyo photograph; Speaking retains the original event photograph. The five source photographs, existing alpha portrait derivative and three exact-frame posters keep their recorded provenance; no photo or clip establishes unprovided roles or endorsements.
 
-No form inputs or submission states are implemented; contact uses email and LinkedIn links.
+### Booking form
+
+The Speaking page closes with a native booking form after the reels: pill checkboxes and radios for topics and format, labelled inputs, and a submit that opens a pre-filled email (no backend yet). Selected pills use the deep-blue accent. Contact uses email and LinkedIn links.
 
 ## Do's and Don'ts
 

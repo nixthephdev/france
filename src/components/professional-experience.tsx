@@ -1,5 +1,8 @@
+"use client";
+
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { experience } from "@/lib/experience";
+import { Tabs } from "radix-ui";
+import { chapters } from "@/lib/experience";
 import { linkedInUrl } from "@/lib/site-content";
 
 const monthYear = new Intl.DateTimeFormat("en", {
@@ -22,40 +25,56 @@ export function ProfessionalExperience() {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
-      <p className="section-intro">Leadership, advisory work and a foundation in healthcare.</p>
+      <p className="section-intro">Three chapters: from healthcare to growth strategy and global goals.</p>
 
-      <ul className="experience-list">
-        {experience.map((organisation) => (
-          <li className="experience-group" key={organisation.id}>
-            <h3 className="experience-organisation" translate="no">{organisation.name}</h3>
-            <ul className="experience-roles">
-              {organisation.roles.map((role) => (
-                <li className="experience-role" key={`${role.title}-${role.startDate}`}>
-                  <h4>{role.title}</h4>
-                  <p className="experience-meta">
-                    <span>
+      <Tabs.Root className="career" defaultValue={chapters[0].id}>
+        <Tabs.List className="career-chapters" aria-label="Career chapters">
+          {chapters.map((chapter, index) => (
+            <Tabs.Trigger className="career-chapter" value={chapter.id} key={chapter.id}>
+              <span className="career-chapter-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="career-chapter-label">{chapter.label}</span>
+              <span className="career-chapter-years">{chapter.years}</span>
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+
+        {chapters.map((chapter) => (
+          <Tabs.Content className="career-panel" value={chapter.id} key={chapter.id}>
+            <p className="career-summary">{chapter.summary}</p>
+            <ol className="timeline">
+              {chapter.organisations
+                .flatMap((organisation) => organisation.roles.map((role) => ({ organisation, role })))
+                .sort((a, b) => b.role.startDate.localeCompare(a.role.startDate))
+                .map(({ organisation, role }) => (
+                  <li className="timeline-item" key={`${organisation.id}-${role.startDate}`}>
+                    <p className="timeline-date">
                       <time dateTime={role.startDate}>{formatDate(role.startDate)}</time>
                       {" – "}
                       {role.endDate ? <time dateTime={role.endDate}>{formatDate(role.endDate)}</time> : "Present"}
-                    </span>
-                    {role.employmentType && <span>{role.employmentType}</span>}
-                  </p>
-                  <details className="experience-details">
-                    <summary>
-                      Role details
-                      <span className="sr-only"> for {role.title} at {organisation.name}</span>
-                      <ChevronDown size={17} aria-hidden="true" />
-                    </summary>
-                    <div className="experience-description">
-                      {role.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </p>
+                    <div className="timeline-body">
+                      <h3>{role.title}</h3>
+                      <p className="timeline-organisation">
+                        <span translate="no">{organisation.name}</span>
+                        {role.employmentType && <span>{role.employmentType}</span>}
+                      </p>
+                      <details className="experience-details">
+                        <summary>
+                          Role details
+                          <span className="sr-only"> for {role.title} at {organisation.name}</span>
+                          <ChevronDown size={17} aria-hidden="true" />
+                        </summary>
+                        <div className="experience-description">
+                          {role.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                        </div>
+                      </details>
                     </div>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          </li>
+                  </li>
+                ))}
+            </ol>
+          </Tabs.Content>
         ))}
-      </ul>
+      </Tabs.Root>
     </section>
   );
 }

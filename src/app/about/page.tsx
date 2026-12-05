@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import francePortrait from "../../../public/images/france-portrait.jpg";
 import franceSummit from "../../../public/images/france-asean-summit.jpg";
 import franceTrack from "../../../public/images/france-running-track.jpg";
-import { linkedInUrl, profileRoles } from "@/lib/site-content";
+import { education, honors, linkedInUrl, profileRoles } from "@/lib/site-content";
 import { ProfessionalExperience } from "@/components/professional-experience";
 
 export const metadata: Metadata = {
@@ -47,6 +47,41 @@ export default function AboutPage() {
       </section>
 
       <ProfessionalExperience />
+
+      <section className="credentials-section shell" aria-label="Education and recognition">
+        <div>
+          <h2>Education.</h2>
+          <ul className="credential-list">
+            {education.map((item) => (
+              <li key={item.school}>
+                <p className="credential-year">{item.years}</p>
+                <div>
+                  <h3 translate="no">{item.school}</h3>
+                  <p>{item.degree}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Recognition.</h2>
+          <ul className="credential-list">
+            {honors.map((item) => (
+              <li key={item.title}>
+                <p className="credential-year">{item.year}</p>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.issuer} · {item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <a className="text-link" href={linkedInUrl} target="_blank" rel="noopener noreferrer">
+            All honours on LinkedIn<ArrowUpRight size={18} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </section>
 
       <section className="personal-moments shell section-space" aria-labelledby="moments-title">
         <div className="section-heading">

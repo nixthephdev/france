@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import franceEvent from "../../../public/images/france-asean-event.jpg";
+import { BookingForm } from "@/components/booking-form";
 import { contactEmail, profileRoles } from "@/lib/site-content";
 import { ReelGallery } from "@/components/reel-gallery";
 
@@ -37,15 +38,21 @@ export default function SpeakingPage() {
           </figure>
           <div className="speaking-copy">
             <h2 id="speaking-topics-title">Ideas to bring into the room.</h2>
-            <p>{profileRoles[0]}</p>
-            <p>Connect with France about a speaking invitation, a mentorship opportunity, or a shared interest.</p>
+            <p>{profileRoles[0]}. Connect with France about a speaking invitation, a mentorship opportunity, or a shared interest.</p>
+            <div className="featured-talk">
+              <p className="featured-talk-label">Featured talk · TEDxRizalStreetYouth, 2025</p>
+              <p className="featured-talk-title">“Writing a Healthier Tomorrow: The Next Pages of Food and Sustainability”</p>
+              <a className="featured-talk-link" href="#speaking-reels-tedx">
+                Watch an excerpt<ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
             <ul className="speaking-topics">
               <li>Entrepreneurship and business strategy</li>
               <li>Sustainability and advocacy</li>
               <li>Mentorship and thought leadership</li>
             </ul>
-            <a className="reading-button" href={`mailto:${contactEmail}?subject=Speaking%20or%20mentorship%20enquiry`}>
-              Invite France<ArrowUpRight size={19} aria-hidden="true" />
+            <a className="reading-button" href="#invite">
+              Invite France<ArrowDown size={19} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -53,12 +60,13 @@ export default function SpeakingPage() {
 
       <ReelGallery id="speaking-reels" />
 
-      <section className="page-next shell" aria-labelledby="invitation-title">
-        <div>
-          <h2 id="invitation-title">Have a conversation in mind?</h2>
-          <p>Share your topic, audience, preferred date and format so France has the context for your invitation.</p>
+      <section className="booking-section shell section-space" id="invite" aria-labelledby="invitation-title">
+        <div className="booking-introduction">
+          <h2 id="invitation-title">Invite France to speak.</h2>
+          <p>Share your topic, audience, date and format so France has the context for your invitation.</p>
+          <p className="content-note">Prefer to write freely? Email <a className="inline-link" href={`mailto:${contactEmail}`}>{contactEmail}</a> or visit the <Link className="inline-link" href="/contact">contact page</Link>.</p>
         </div>
-        <Link className="text-link" href="/contact">Contact France<ArrowUpRight size={19} aria-hidden="true" /></Link>
+        <BookingForm />
       </section>
     </main>
   );
