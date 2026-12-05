@@ -9,7 +9,7 @@ The homepage opens with a full-width warm studio field, France's real portrait, 
 ## Decisions
 
 - Use ivory, warm studio neutrals, dark ink actions, upright Baskervville headlines and Hanken Grotesk body text. The open composition replaces the outer frame, outline lettering and floating panel.
-- Use the existing transparent cutout of the supplied portrait for the opening; preserve the original photograph for About. The ASEAN photo appears in the homepage event feature and on Speaking & Mentorship, with a neutral attendance caption. No artificial body extension or altered credentials.
+- Use the existing transparent cutout of the supplied portrait for the opening; preserve the original photograph for About. The Go Negosyo photo appears in the homepage conversation feature; the original ASEAN photo remains on Speaking, and summit/track photographs appear on About, with neutral captions. No artificial body extension or altered credentials.
 - Use plain navigation labels and a consistent contact action.
 - Place real evidence alongside claims once available. Never fill credibility gaps with invented logos, metrics, testimonials, or affiliations.
 - Show sample articles as editorial previews, with conspicuous disclosures on their dedicated reading pages. Do not use modals for reading.
@@ -28,7 +28,7 @@ The homepage opens with a full-width warm studio field, France's real portrait, 
 7. Approved testimonials and client or organisation logos only if she wants them and has permission.
 8. Confirm the reading-first priority with France and supply any further reader/audience research.
 
-The portrait and ASEAN photograph are supplied assets. The About page uses the five professional descriptions and the subsequent Experience screenshots supplied by the user. Experience is grouped by organisation, with month/year dates and native expandable responsibility summaries; screenshot tenure totals are omitted because they become stale. A longer biography remains to be supplied. The Projects page explains that stories are coming soon and includes a labelled project-photo placeholder. A speaking video has not been supplied. Proposed article topics remain drafts. CMS, email delivery, and analytics require separate implementation and configuration.
+The portrait and ASEAN photograph are supplied assets. The About page uses the five professional descriptions and the subsequent Experience screenshots supplied by the user. Experience is grouped by organisation, with month/year dates and native expandable responsibility summaries; screenshot tenure totals are omitted because they become stale. A longer biography remains to be supplied. The Projects page explains that stories are coming soon and includes a labelled project-photo placeholder. Three supplied captioned reels now appear on Home and Speaking; see docs/media-color-update.md. Proposed article topics remain drafts. CMS, email delivery, and analytics require separate implementation and configuration.
 
 ## Validation
 

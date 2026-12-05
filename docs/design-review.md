@@ -1,5 +1,15 @@
 # Open editorial portrait: implementation and review
 
+## Latest extension: supplied media and color
+
+The user requested yesterday's downloaded Facebook media and more color. The implemented extension in docs/media-color-update.md preserves the chosen layout, typography, reading priority, dedicated pages and supplied career facts. It adds powder blue to the hero, deep blue actions and reel viewing region, a soft gold invitation, three original photographs and three captioned professional clips.
+
+ESLint, TypeScript and the production build passed; the final control-rail adjustment was rebuilt successfully. The full page/navigation/focus/filter/contact/disclosure/responsive matrix passed again at 320–1600px as applicable. New media checks verify no MP4 request before interaction, real H.264/AAC playback with sound/native controls, keyboard activation and focus transfer, single playback, pause on route departure, byte-range seeking, and error/direct-link/retry recovery. The fixed 72px rail visibly keeps native controls below the original picture and its on-screen captions.
+
+Contrast checks: inverse text on blue actions 8.82:1, hover 11.81:1; supporting reel text 8.57:1; secondary text on gold and powder blue 5.15:1. Decoded pixels of all three new source photographs match the downloads. Nine shipping rasters retain provenance; MP4 source/transcode metadata and poster extraction times are recorded in docs/media.md. The other three downloaded reels remain untouched.
+
+Current evidence is under .impeccable/review/media-color: the complete 23 viewport/page/menu/detail captures, plus two deliberately cropped playback/error details. Documentation refresh, the single detector pass and fresh independent review are pending. The earlier full-review verdict below applies to the preceding neutral version, not this pending extension.
+
 ## Current direction
 
 The user chose the supplied ÉLANORA fashion reference as inspiration with “lets use that at inspiration instead bro.” The implementation adapts its open portrait hero, warm neutrals, upright serif display and editorial spacing to France's personal publication. The previous outer frame, outline lettering and floating article panel are removed. All dedicated pages, supplied profile/experience facts and contact destinations remain.

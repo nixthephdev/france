@@ -6,16 +6,19 @@ colors:
   foreground: "#29241e"
   text-secondary: "#5f564c"
   surface: "#e9e0d5"
-  accent: "#29241e"
-  accent-hover: "#4c4033"
-  accent-ink: "#5d4b38"
+  accent: "#294b76"
+  accent-hover: "#1e3859"
+  accent-ink: "#294b76"
   line: "#d7cfc4"
   white: "#fffefd"
   canvas: "#f3eee6"
-  stone: "#ded2c3"
-  scrollbar-thumb: "#9b8772"
-  tap-highlight: "#78634c26"
-  menu-hover: "#78634c1a"
+  sky: "#cbdcf0"
+  blue-wash: "#e9eff7"
+  reel-ground: "#203d5b"
+  reel-secondary: "#d6e3f0"
+  gold: "#f1d89c"
+  tap-highlight: "#294b7626"
+  reel-play-shadow: "#172c3e40"
 typography:
   hero:
     fontFamily: "Baskervville, serif"
@@ -125,6 +128,17 @@ typography:
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.025em"
+  reel-title:
+    fontFamily: "Baskervville, serif"
+    fontSize: "27px"
+    fontWeight: 400
+    lineHeight: 1.25
+    letterSpacing: "-0.025em"
+  reel-label:
+    fontFamily: "Hanken Grotesk, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.6
   sheet-description:
     fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "0.875rem"
@@ -242,14 +256,14 @@ components:
   publication-navigation:
     textColor: "{colors.foreground}"
   topic-link:
-    textColor: "{colors.foreground}"
+    textColor: "{colors.accent-ink}"
   topic-filter:
     textColor: "{colors.foreground}"
     rounded: "{rounded.filter}"
     padding: "8px 17px"
   topic-filter-current:
-    backgroundColor: "{colors.foreground}"
-    textColor: "{colors.background}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.white}"
   journal-preview:
     textColor: "{colors.foreground}"
   editorial-notice:
@@ -260,6 +274,24 @@ components:
   experience-disclosure:
     textColor: "{colors.foreground}"
     padding: "6px 0"
+  reel-gallery:
+    backgroundColor: "{colors.reel-ground}"
+    textColor: "{colors.white}"
+  reel-player:
+    backgroundColor: "{colors.foreground}"
+    rounded: "{rounded.photo}"
+    padding: "0 0 72px"
+  reel-play:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.curve}"
+    width: "64px"
+    height: "64px"
+  reel-play-hover:
+    backgroundColor: "{colors.gold}"
+  photo-album:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.photo}"
 ---
 
 # Design System: France
@@ -268,43 +300,49 @@ components:
 
 **Creative North Star: "The Open Editorial Portrait"**
 
-France's site pairs a real portrait with upright serif headlines, warm open fields and a direct invitation to read. The full-width opening has no enclosing frame: a simple curved canvas field meets stone behind the portrait, while generous space keeps the purpose statement and reading action clear.
+France's site pairs a real portrait with upright serif headlines, open ivory fields and a direct invitation to read. The full-width opening has no enclosing frame: a simple curved canvas field meets powder blue behind the portrait, while generous space keeps the purpose statement and reading action clear.
 
-The same materials continue through dedicated pages, open journal previews, fine editorial rules and restrained photographic windows. Baskervville supplies the reflective voice; Hanken Grotesk keeps navigation, supporting copy and professional experience straightforward. Supplied imagery and visible editorial disclosures keep the publication personal and candid.
+The same materials continue through dedicated pages, open journal previews, fine editorial rules and restrained photographic windows. Deep blue marks actions and a shared reel gallery, pale blue supports speaking, and soft gold closes the homepage invitation. Baskervville supplies the reflective voice; Hanken Grotesk keeps navigation, supporting copy and professional experience straightforward. Supplied photography, captioned clips and visible editorial disclosures keep the publication personal and candid.
 
 **Key Characteristics:**
 
-- Ivory, studio neutrals and dark ink across open surfaces.
+- Ivory, studio neutrals and dark ink, with blue actions and purposeful blue/gold fields.
 - Self-hosted upright Baskervville headlines with Hanken Grotesk supporting text.
 - A real portrait silhouette and a broad curved hero field.
 - Open journal previews, real page navigation and native experience disclosures.
+- User-started captioned reels and a factual personal photo album.
 
 ## Colors
 
-Warm neutral fields create the atmosphere; dark ink carries text and direct actions. Frontmatter names preserve the source custom-property meanings rather than introducing a parallel palette.
+Warm neutral fields keep the publication readable; blues distinguish actions and viewing, and soft gold marks the closing invitation. Frontmatter names preserve the source custom-property meanings rather than introducing a parallel palette.
 
 ### Primary
 
-- **Accent / Dark Ink** fills reading actions and supplies the selection background. **Accent Hover** softens filled actions to a warm brown.
-- **Accent Ink** gives categories and current mobile navigation a supporting brown emphasis.
+- **Accent / Deep Blue** fills reading and contact actions, current topic filters, text selection and the scrollbar thumb. **Accent Hover** deepens filled actions.
+- **Accent Ink** shares the same blue value for topic links, categories and current mobile navigation.
 
 ### Secondary
 
-- **Studio Surface** supports speaking panels, invitations, notices and quiet hover fills.
-- **Stone** fills the hero behind the portrait; **Canvas** supplies its lighter curved field.
+- **Powder Blue / Sky** fills the hero behind the portrait, drawn from the supplied dress. **Blue Wash** supports the speaking panel and mobile-menu hover.
+- **Reel Ground** is the uninterrupted gallery field; **Reel Secondary** keeps descriptions legible within it.
+- **Studio Surface** supports notices, image placeholders and quiet hover fills; **Canvas** supplies the hero's lighter curved field.
+
+### Tertiary
+
+- **Soft Gold** fills the homepage's closing invitation and the reel play icon's hover state.
 
 ### Neutral
 
 - **Ivory Background** is the page ground; **Foreground / Dark Ink** carries headings, navigation and the dark contact panel.
 - **Secondary Text** carries descriptions and metadata; **Line** supplies fine editorial separators and outlined controls.
-- **White** supplies inverse action text. **Scrollbar Thumb**, **Tap Highlight** and **Menu Hover** are functional interaction colors, not additional brand accents.
+- **White** supplies inverse action text, reel titles and the play-control surfaces. **Tap Highlight** is a translucent action-blue interaction color; **Reel Play Shadow** is the translucent blue lift under the overlaid play disc.
 
-**The Action Mapping Rule.** CSS --accent is dark ink for direct actions. Tailwind --color-accent maps to the studio surface for library ghost states. Preserve these distinct meanings.
+**The Action Mapping Rule.** CSS --accent is deep blue for direct actions. Tailwind --color-accent maps to the studio surface for library ghost states. Preserve these distinct meanings.
 
 ## Typography
 
 **Display Font:** self-hosted Baskervville (serif fallback), upright regular (400).
-**Body Font:** self-hosted variable Hanken Grotesk (sans-serif fallback), available weights (100?900).
+**Body Font:** self-hosted variable Hanken Grotesk (sans-serif fallback), available weights (100–900).
 
 **Character:** the serif is open and reflective; the sans keeps practical information direct. Headings use balanced wrapping and body paragraphs use pretty wrapping. There is no separate mono or label face.
 
@@ -313,7 +351,7 @@ Warm neutral fields create the atmosphere; dark ink carries text and direct acti
 - **Hero:** fluid purpose statement with a dedicated mobile range; below (1100px) it becomes (46px), below (720px) it uses the mobile range, and below (370px) it becomes (29px).
 - **Display:** page and Insights titles; mobile titles become (48px). Article titles have their own fluid range, a measure (22ch), and mobile size (42px).
 - **Headline:** section headings; journal introduction, conversation, invitation and contact titles have local sizes reflected in the size inventory.
-- **Title:** open journal preview titles use the journal-title role. Insight-list titles use their fluid role and become (29px) on mobile. Profile names use (32px), then (29px); experience role titles use Hanken, becoming (23px) on mobile.
+- **Title:** open journal preview titles use the journal-title role. Insight-list titles use their fluid role and become (29px) on mobile. Profile names use (32px), then (29px); experience role titles use Hanken, becoming (23px) on mobile. Reel titles use their own serif role and become (28px) on mobile.
 - **Body:** base reading uses the body role. Article copy uses article-body at a measure (68ch), reduced through article-body-mobile. Introductory copy uses (21px), reduced to (19px); summaries use (18px), reduced to (17px).
 - **Action and metadata:** Hanken at medium or semibold weight, without uppercase styling or letterspaced introductory labels. Captions and supporting disclosures use smaller size steps.
 
@@ -327,21 +365,23 @@ The main container caps at (1280px), with desktop side allowances (64px). These 
 
 The separate ivory header is (108px) high, then (94px) below (850px) and (85px) below (720px). The full-width hero places copy in a left column (56%) and portrait stage on the right (55%), with minimum height (580px), then (520px) below (1100px). Phones stack copy and actions before a portrait stage (310px), reduced to (265px) below (370px).
 
-The topic index uses four desktop columns and two phone columns. The journal places a narrow introduction beside three open previews; below (1100px) the introduction moves above them, and below (720px) previews become a single ruled list. The event photograph and conversation copy form two columns, then one below (720px). The bottom invitation is a full-width tonal band with contents in the shared container.
+The topic index uses four desktop columns and two phone columns. The journal places a narrow introduction beside three open previews; below (1100px) the introduction moves above them, and below (720px) previews become a single ruled list. The Go Negosyo photograph and conversation copy form two columns, then one below (720px). The bottom invitation is a full-width gold band with contents in the shared container.
 
 Dedicated profile, speaking and projects layouts use two columns before stacking below (720px). The profile photograph stays visible on its dedicated mobile page. Experience groups put an organisation column beside a wider roles column, then stack at the same breakpoint. Insight rows put metadata beside copy, then stack it. Contact becomes vertical below (850px); footer and next-page invitations stack below (720px). Desktop navigation becomes a modal mobile sheet below (850px); the sheet is (75%) wide, capped at (24rem) from the library's (640px) breakpoint.
 
+Reel galleries use three equal columns with a gap (40px), capped at (1000px). Their introduction places a heading beside supporting copy. Below (720px), that introduction stacks and the reels form one column, capped at (350px), with a gap (38px). Each player reserves a portrait picture (9:16) plus a fixed control rail (72px) below it. The About album uses two equal columns with a gap (40px), capped at (920px); it stacks with a gap (32px) on phones. Photo windows retain their portrait ratio (3:4), while captions remain outside the image.
+
 ## Elevation & Depth
 
-Editorial surfaces have no box shadows. Depth comes from the real alpha portrait, curved light field against stone, warm tonal sections, fine rules and photography. The mobile modal alone retains a functional overlay (black at 50%) and library sheet shadow: (0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)).
+Editorial surfaces have no box shadows. Depth comes from the real alpha portrait, curved light field against powder blue, tonal sections, fine rules and photography. Two functional controls carry shadows: the mobile modal retains an overlay (black at 50%) and library sheet shadow (0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)); the white reel play disc uses a small lift (0 5px 18px #172c3e40) so it remains distinct from the poster.
 
-**The Open Surface Rule.** Keep journal previews and experience groups flat. Tonal fields, the portrait silhouette and fine rules supply depth; reserve the sheet shadow for the functional modal.
+**The Open Surface Rule.** Keep journal previews and experience groups flat. Tonal fields, the portrait silhouette and fine rules supply depth; reserve shadows for the functional modal and reel play control.
 
 Color, border and disclosure-chevron transitions use (180ms) with cubic-bezier(0.2, 0.7, 0.2, 1). The sheet opens over (500ms) and closes over (300ms). Reduced-motion preference disables animation, transitions and smooth scrolling. There is no autonomous entrance sequence.
 
 ## Shapes
 
-Reading actions and outlined header contact use restrained near-square corners. Contact actions and notices are slightly softer; photographic windows and tonal speaking/contact sections use larger curves. The homepage conversation photograph stays square. Filters are pills, while the homepage topic index is open text.
+Reading actions and outlined header contact use restrained near-square corners. Contact actions, notices, reel labels and error messages are slightly softer; photographic windows, reel players and tonal speaking/contact sections use larger curves. The homepage conversation photograph stays square. Filters are pills, while the homepage topic index is open text. Reel play controls are circular and their duration figures use tabular numerals.
 
 The broad rotated hero field uses a percentage curve and clips at the full-width hero edges. It is decorative backing, not an enclosing frame. The portrait preserves the supplied face, pose and clothing. Fine separators are (1px); keyboard focus is a current-color outline (2px), offset (5px), with a small corner radius. The radius inventory also records the shipped library close-button and menu-button corners; these do not define editorial container shapes.
 
@@ -349,29 +389,41 @@ The broad rotated hero field uses a percentage curve and clips at the full-width
 
 ### Buttons
 
-- **Reading action:** dark ink and white, with the frontmatter action shape and padding, minimum height (54px). Mobile uses minimum height (52px), padding (13px 17px), size (15px); the smallest breakpoint reduces padding and type again.
+- **Reading action:** deep blue and white, with the frontmatter action shape and padding, minimum height (54px). Mobile uses minimum height (52px), padding (13px 17px), size (15px); the smallest breakpoint reduces padding and type again.
 - **Header contact:** outlined, transparent action, minimum height (46px), studio-surface hover and a separate current-page outline.
-- **Contact action:** default ink/white treatment with minimum height (56px). Inside the ink contact panel it reverses to ivory/ink and uses studio on hover.
+- **Contact action:** default blue/white treatment with minimum height (56px). Inside the ink contact panel it reverses to ivory/ink and uses studio on hover.
 - **Text links:** inline text with optional SVG arrows, minimum target (44px), underline on hover. The hero background link has minimum height (48px).
 - **Focus:** visible outlines remain independent of hover. Reading and header actions use foreground focus; contact actions use white on their dark panel.
 
 ### Chips
 
-Insights topic filters use a fine border, pill corners and minimum height (44px). The current filter reverses to ink/ivory with aria-current="page". The homepage topic index uses open text links with arrows and minimum height (48px). Both navigate to actual filtered, shareable Insights URLs.
+Insights topic filters use a fine border, pill corners and minimum height (44px). The current filter uses blue/white with aria-current="page". The homepage topic index uses open blue text links with arrows and minimum height (48px). Both navigate to actual filtered, shareable Insights URLs.
 
 ### Cards / Containers
 
-Journal previews are open editorial columns: no card fill, radius or shadow. They use serif titles, brown categories, secondary summaries and a reading link aligned after the summary. Phone previews gain a bottom divider and vertical padding (25px). Insights lists use rule-separated rows.
+Journal previews are open editorial columns: no card fill, radius or shadow. They use serif titles, blue categories, secondary summaries and a reading link aligned after the summary. Phone previews gain a bottom divider and vertical padding (25px). Insights lists use rule-separated rows.
 
 Editorial notices use studio fill, ink copy and frontmatter spacing, reduced to (15px 17px) on mobile. The project photograph placeholder uses studio surface, soft photo corners, an inline SVG image symbol and an explicit pending-photography message. It is an empty state, not project evidence.
 
 ### Navigation
 
-The publication name uses Baskervville above a small Hanken byline. Desktop links use a fine current-page/hover underline and semibold current-page text. The Radix sheet supplies modal focus management and close behavior on mobile; links use large Hanken text, fine dividers and brown current-page emphasis. Its close action is a reachable (44px) target. Preserve /insights, /about, /speaking, /projects and /contact as real destinations.
+The publication name uses Baskervville above a small Hanken byline. Desktop links use a fine current-page/hover underline and semibold current-page text. The Radix sheet supplies modal focus management and close behavior on mobile; links use large Hanken text, fine dividers and blue current-page emphasis. Its close action is a reachable (44px) target. Preserve /insights, /about, /speaking, /projects and /contact as real destinations.
 
 ### Experience disclosures
 
 Native details/summary elements show supplied role details, with a minimum summary target (44px), inline SVG chevron rotating when open, underline hover and visible focus. Organisation headings and role titles use Hanken. Fourteen roles are grouped by organisation on the About page. Their content is supplied profile material.
+
+### Reel gallery and player
+
+Home and Speaking share three captioned professional excerpts after their reading/background or speaking content. An uninterrupted blue field, white serif titles, blue-tinted descriptions and open figure captions distinguish viewing from reading. Each video has an accessible title and a linked hidden description; the descriptions identify visible context without claiming a complete transcript. Original on-screen captions and audio remain in the supplied clips.
+
+Players begin as exact-frame posters with preload="none", no autoplay and a custom play button. A circular SVG play icon sits above a white label containing Play reel and duration; its hover turns gold. Clicking or keyboard-activating it requests playback with sound, reveals native controls and transfers focus from the initiating button to the video when that button held focus. Native controls occupy the reserved rail below the picture so they do not cover its original captions. There is no MP4 request before interaction.
+
+Starting a video pauses every other video in the section. Effect cleanup pauses route media when its component unmounts. A rejected play or media error exposes an alert and a direct video link; the initial control becomes Try again, clears the failed state and reloads a video that reports an error. The player has a white focus-within outline. The sidecar media specimen renders the custom play control's appearance, the native-control state and the photo album using ordinary HTML/CSS; the custom-start, focus and error transitions are implemented by ReelPlayer in the application.
+
+### Personal photo album
+
+About places the two-photo album after professional experience, separated by a fine top rule. Summit and running-track photographs use rounded portrait windows, object-fit cover, meaningful alt text and factual captions below. These are ordinary figures, without a carousel, zoom or lightbox. Home uses the separate Go Negosyo photograph; Speaking retains the original event photograph. The five source photographs, existing alpha portrait derivative and three exact-frame posters keep their recorded provenance; no photo or clip establishes unprovided roles or endorsements.
 
 No form inputs or submission states are implemented; contact uses email and LinkedIn links.
 
@@ -379,11 +431,13 @@ No form inputs or submission states are implemented; contact uses email and Link
 
 ### Do:
 
-- **Do** carry ivory, studio neutrals, ink and the upright serif/sans pairing across every route.
+- **Do** carry ivory, studio neutrals, ink, purposeful blue/gold fields and the upright serif/sans pairing across every route.
 - **Do** preserve the real portrait silhouette and keep its curved backing decorative and hidden from assistive technology.
 - **Do** keep the reading action before the portrait on phones and preserve open journal previews.
 - **Do** preserve real page destinations, shareable topic URLs, visible keyboard focus, reduced-motion behavior and native experience disclosures.
 - **Do** keep sample writing and missing project imagery visibly disclosed.
+- **Do** keep reels user-started with sound, preload none, original captions, a separate native-control rail, and a retry/direct-link recovery path.
+- **Do** keep photographic captions factual and preserve the supplied imagery and provenance.
 
 ### Don't:
 
@@ -391,3 +445,4 @@ No form inputs or submission states are implemented; contact uses email and Link
 - **Don't** import shopping, account or carousel controls from the fashion inspiration.
 - **Don't** turn journal previews or experience roles into raised cards.
 - **Don't** invent credentials, outcomes, article authorship or replacement portrait details.
+- **Don't** autoplay reels, download their MP4s before interaction or cover source captions with player controls.

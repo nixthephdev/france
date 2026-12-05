@@ -12,6 +12,8 @@ Repository: https://github.com/nixthephdev/france
 - An open portrait hero, direct reading action, topic index, journal previews and event feature; dedicated About, Speaking, Projects and Contact pages.
 - A dedicated `/insights` index with shareable topic filters and three preview reading routes.
 - Supplied portrait and event photographs, her LinkedIn About roles, and an organisation-grouped professional experience section with dates and expandable responsibilities.
+- Three captioned professional reels with sound, click-to-play controls, deferred loading and playback/error recovery.
+- Powder-blue, deep-blue and gold accents with additional supplied event and running-track photographs.
 - Clearly identified unfinished project content and editorial previews.
 - Direct email and LinkedIn contact links and a recovery page for unknown routes.
 - Keyboard navigation, focus styles, and reduced-motion support.
@@ -50,7 +52,8 @@ Run all three with npm run check. To serve a production build locally, run npm r
 - docs/homepage-direction.md: the current homepage direction and review scope.
 - docs/elanora-direction.md: the current reference-led visual contract and validation.
 - docs/site-pages.md: dedicated routes, page purposes and navigation verification.
-- docs/media.md: supplied photo placements and image handling.
+- docs/media.md: supplied photo/video provenance and placements.
+- docs/media-color-update.md: color roles and playback behavior.
 - .env.example: reserved configuration keys, without credentials.
 
 ## Planned integrations

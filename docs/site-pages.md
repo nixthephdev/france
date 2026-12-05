@@ -30,7 +30,7 @@ FINISH: verify direct loads, desktop and mobile navigation, current-page states,
 
 ## Content limits
 
-The supplied LinkedIn roles are not expanded into unsupported biography claims. The ASEAN image does not establish a speaking role at that event. Project evidence and speaking video remain unsupplied. Editorial samples remain disclosed. Email opens the visitor's mail application; there is no simulated submission form.
+The supplied LinkedIn roles are not expanded into unsupported biography claims. The ASEAN image does not establish a speaking role at that event. Project evidence remains unsupplied. Three captioned professional reels are now available on Home and Speaking. Editorial samples remain disclosed. Email opens the visitor's mail application; there is no simulated submission form.
 
 ## Verification
 

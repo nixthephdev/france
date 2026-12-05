@@ -20,6 +20,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Content and scope
 
+The subsequent user-requested [media and color extension](media-color-update.md) updates the palette roles and adds supplied photographs/reels while preserving this layout, typography and primary action. Its palette and media behavior supersede the original neutral-only values and earlier lack of video.
+
 Preserve the five real navbar pages and article routes, 14 experience roles, email and LinkedIn. The reference's retail tiles become disclosed editorial previews and real speaking/background paths. Do not import shopping UI, invented testimonials, duplicate photos masquerading as different events, a fake newsletter service, or the mockup as a page image. Reuse the existing authorised portrait derivative without changing identity, clothing or crop. Refresh the design system from finished code under the user's continuing redesign authorisation.
 
 ## Finish

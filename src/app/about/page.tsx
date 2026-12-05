@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import francePortrait from "../../../public/images/france-portrait.jpg";
+import franceSummit from "../../../public/images/france-asean-summit.jpg";
+import franceTrack from "../../../public/images/france-running-track.jpg";
 import { linkedInUrl, profileRoles } from "@/lib/site-content";
 import { ProfessionalExperience } from "@/components/professional-experience";
 
@@ -45,6 +47,23 @@ export default function AboutPage() {
       </section>
 
       <ProfessionalExperience />
+
+      <section className="personal-moments shell section-space" aria-labelledby="moments-title">
+        <div className="section-heading">
+          <h2 id="moments-title">Beyond the biography.</h2>
+        </div>
+        <p className="section-intro">A few moments from France’s event album and everyday life.</p>
+        <div className="moments-grid">
+          <figure>
+            <div className="moment-photo-frame"><Image src={franceSummit} alt="France facing the ASEAN Business & Investment Summit 2026 display" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <figcaption>At the ASEAN Business & Investment Summit 2026.</figcaption>
+          </figure>
+          <figure>
+            <div className="moment-photo-frame"><Image src={franceTrack} alt="France smiling on an outdoor running track" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <figcaption>A moment at the running track.</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section className="page-next shell" aria-labelledby="about-next-title">
         <div>

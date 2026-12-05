@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import franceCutout from "../../public/images/france-portrait-cutout.png";
-import franceEvent from "../../public/images/france-asean-event.jpg";
+import franceNegosyo from "../../public/images/france-go-negosyo.jpg";
 import { articles, topics } from "@/lib/site-content";
+import { ReelGallery } from "@/components/reel-gallery";
 
 export default function Home() {
   return (
@@ -63,9 +64,9 @@ export default function Home() {
       <section className="home-conversations shell" aria-labelledby="conversations-title">
         <figure className="conversation-figure">
           <div className="conversation-photo-frame">
-            <Image src={franceEvent} alt="France at an ASEAN event, standing beside a row of national flags" fill sizes="(max-width: 720px) 90vw, 48vw" className="conversation-photo" />
+            <Image src={franceNegosyo} alt="France seated in front of a Go Negosyo display" fill sizes="(max-width: 720px) 90vw, 48vw" className="conversation-photo" />
           </div>
-          <figcaption>France at an ASEAN event.</figcaption>
+          <figcaption>A moment at Go Negosyo.</figcaption>
         </figure>
         <div className="conversation-copy">
           <h2 id="conversations-title">Good ideas grow through conversation.</h2>
@@ -78,6 +79,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ReelGallery />
 
       <section className="home-invitation" aria-labelledby="home-contact-title">
         <div className="invitation-inner shell">

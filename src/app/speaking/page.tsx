@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import franceEvent from "../../../public/images/france-asean-event.jpg";
 import { contactEmail, profileRoles } from "@/lib/site-content";
+import { ReelGallery } from "@/components/reel-gallery";
 
 export const metadata: Metadata = {
   title: "Speaking & Mentorship",
@@ -49,6 +50,8 @@ export default function SpeakingPage() {
           </div>
         </div>
       </section>
+
+      <ReelGallery id="speaking-reels" />
 
       <section className="page-next shell" aria-labelledby="invitation-title">
         <div>

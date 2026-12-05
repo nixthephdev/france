@@ -1,18 +1,40 @@
 # Photographs and portrait cutout
 
-The user supplied these two downloaded photographs for the website. The original photographic pixels are preserved; responsive crops are presentation styles. JPEG comments record each asset's supplied origin, and decoded pixels were verified against the original files.
+The user supplied five downloaded photographs and six Facebook reels for the website. The original photographic pixels are preserved; responsive crops are presentation styles. JPEG comments record each shipping raster's supplied origin. Three captioned professional reels are selected; the other downloads remain untouched.
 
 | File | Dimensions | Placement |
 | --- | --- | --- |
 | public/images/france-portrait.jpg | 2048 × 2048 | Original supplied photograph; About page portrait on desktop and mobile |
-| public/images/france-asean-event.jpg | 1920 × 2048 | Original supplied photograph; homepage event feature and Speaking & Mentorship page |
+| public/images/france-asean-event.jpg | 1920 × 2048 | Original supplied photograph; Speaking & Mentorship page |
 | public/images/france-portrait-cutout.png | 1254 × 1254 | Derived transparent hero portrait; built-in image generation/editing tool, background removal |
+| public/images/france-go-negosyo.jpg | 2048 × 2048 | Homepage conversation feature; original downloaded photograph |
+| public/images/france-asean-summit.jpg | 1358 × 2048 | About photo album; original downloaded photograph |
+| public/images/france-running-track.jpg | 960 × 960 | About photo album; original downloaded photograph |
+| public/images/france-tedx-poster.jpg | 720 × 1280 | Exact frame at 9 seconds of the TEDx web reel |
+| public/images/france-panel-poster.jpg | 720 × 1280 | Exact frame at 30 seconds of the panel web reel |
+| public/images/france-green-earth-poster.jpg | 720 × 1280 | Exact frame at 14 seconds of the Green Earth web reel |
 
 Next.js Image generates responsive sources. The hero cutout is preloaded and reserves its display area; supporting photography loads lazily. The original source JPEGs remain unchanged. The PNG is a generated derivative, not a claim of pixel-identical extraction: it removes the interior background for a transparent silhouette while preserving the supplied identity, dress and existing crop. No body extension was requested. Its alpha channel was checked, its embedded prompt retained, and the rendered result inspected on the warm studio canvas.
 
 The event caption describes only what the supplied image establishes. It does not claim France spoke at, represented, or organised the event. Event title, date, photographer credit, and any additional context can be added when supplied.
 
-No project photograph or speaking video has been supplied. The Projects page retains a visibly labelled photograph placeholder rather than fabricated project imagery.
+Project-story evidence remains unsupplied. The Projects page retains a visibly labelled photograph placeholder rather than assigning an unprovided project role or outcome to these event images.
+
+## Facebook media added on 22 November 2026
+
+The user explicitly requested yesterday's downloads, inspected locally from Downloads. The three source photographs are 906653674_30128528790068514_1225478996720513717_n.jpg (Go Negosyo), 907517552_30128515486736511_1408148488176703930_n.jpg (summit), and 473158864_9739556049392421_4378938652245519076_n.jpg (track). They were copied without photographic edits. Embedded JPEG origin comments do not change decoded pixels.
+
+| Website reel | User-supplied source | Length | Placement |
+| --- | --- | --- | --- |
+| public/videos/france-tedx.mp4 | b0eac301-de66-4303-a86c-01d454b1fbef.mp4 | 1:08 | Home and Speaking |
+| public/videos/france-panel.mp4 | f286f154-c9fb-45db-94ac-8f512f042607.mp4 | 0:32 | Home and Speaking |
+| public/videos/france-green-earth.mp4 | Facebook.mp4 | 1:01 | Home and Speaking |
+
+FFmpeg creates 720 × 1280 H.264/yuv420p MP4s with AAC audio and fast-start metadata, preserving full framing, audio and the source's on-screen captions. Total selected web-video payload is about 27.2 MiB, fetched only when a visitor chooses playback; the page does not preload MP4 data. Original downloaded files remain unchanged. Exact-frame poster extraction uses FFmpeg, not AI image generation. MP4 comments retain source filenames and transformation context; JPEG poster comments retain source and extraction time.
+
+On-screen captions are part of the supplied clips, not separately switchable text tracks. No complete approved transcript was provided or fabricated. Context descriptions are neutral summaries of visible material. The 72px control rail preserves space below the picture so native playback controls do not hide the source captions. Native controls provide pause, audio, seeking and fullscreen; keyboard activation/focus, one-at-a-time playback, route cleanup, byte ranges and failed-load retry are verified.
+
+The remaining 29-second event montage, 59-second farm/cooking reel and 55-second food-event reel are not shipped. These can be considered when specific project/context copy is supplied.
 
 ## Cutout provenance
 
