@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
+import { Preloader } from "@/components/motion/preloader";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { PointerEffects } from "@/components/motion/pointer-effects";
+import { ScrollEffects } from "@/components/motion/scroll-effects";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const hanken = localFont({
@@ -33,9 +39,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${hanken.variable} ${baskervville.variable}`}>
       <body>
+        <Preloader />
+        <SmoothScroll />
         <SiteHeader />
         {children}
         <SiteFooter />
+        <PointerEffects />
+        <Suspense fallback={null}>
+          <ScrollEffects />
+        </Suspense>
       </body>
     </html>
   );

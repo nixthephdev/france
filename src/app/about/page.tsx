@@ -7,6 +7,7 @@ import franceSummit from "../../../public/images/france-asean-summit.jpg";
 import franceTrack from "../../../public/images/france-running-track.jpg";
 import { education, honors, linkedInUrl, profileRoles } from "@/lib/site-content";
 import { ProfessionalExperience } from "@/components/professional-experience";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,9 +16,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
+    <PageTransition>
     <main id="main-content" className="content-page profile-page">
       <header className="page-heading shell">
-        <h1>About France.</h1>
+        <h1 data-split>About France.</h1>
         <p>Growing businesses, people and purpose.</p>
       </header>
 
@@ -108,5 +110,6 @@ export default function AboutPage() {
         <Link className="text-link" href="/insights">Explore insights<ArrowRight size={19} aria-hidden="true" /></Link>
       </section>
     </main>
+    </PageTransition>
   );
 }

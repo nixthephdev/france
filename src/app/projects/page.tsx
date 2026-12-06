@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ReelPlayer } from "@/components/reel-player";
 import { reels } from "@/lib/reels";
 import { advocacies, programmes, ventures } from "@/lib/site-content";
+import { PageTransition } from "@/components/motion/page-transition";
 
 const greenEarthReel = reels.find((reel) => reel.id === "green-earth")!;
 
@@ -14,9 +15,10 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
+    <PageTransition>
     <main id="main-content" className="content-page projects-page">
       <header className="page-heading shell">
-        <h1>Projects & advocacy.</h1>
+        <h1 data-split>Projects & advocacy.</h1>
         <p>The ventures, causes and collaborations behind purposeful work.</p>
       </header>
 
@@ -90,5 +92,6 @@ export default function ProjectsPage() {
         <Link className="text-link" href="/contact">Discuss a collaboration<ArrowUpRight size={19} aria-hidden="true" /></Link>
       </section>
     </main>
+    </PageTransition>
   );
 }

@@ -40,6 +40,8 @@ The latest instruction “lets use that at inspiration instead bro” replaces t
 
 The user subsequently requested the downloaded photos/reels and more color. Preserve the open editorial layout and reading priority. Powder blue drawn from the portrait fills the hero's right field; deep blue carries actions and the reel section; soft gold closes the homepage. Home and Speaking include three click-to-play captioned reels with sound, native controls and no automatic video download. About adds summit and running-track photographs. These are authorised additions to the existing design, not a replacement visual identity.
 
+The user then rejected the result as "generic AI slop" and asked for Instagram/Awwwards-level interactivity and animation. The motion redesign (December 2026) keeps the palette, typography, facts and reading priority, and adds: GSAP (ScrollTrigger, SplitText) with Lenis smooth scrolling; an intro loader; a magazine-masthead hero (the name set huge behind the cutout portrait) with mouse parallax; crossed role marquees that react to scroll speed; a scroll-scrubbed manifesto; a pinned horizontal career journey; stacking topic cards; a hover-wipe journal index; a custom cursor with magnetic buttons; and curtain page transitions via React `<ViewTransition>`. Every scripted effect is skipped under reduced motion, and the content stays fully visible and usable without it. Shared scroll effects are declared with data attributes (`data-split`, `data-reveal`, `data-scrub-words`, `data-parallax`, `data-clip`); see src/components/motion/scroll-effects.tsx.
+
 ## Open Decisions
 
 Preferred public display name, final biography and article copy, publication cadence, project evidence, and the production domain remain unconfirmed.

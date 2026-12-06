@@ -6,6 +6,7 @@ import franceEvent from "../../../public/images/france-asean-event.jpg";
 import { BookingForm } from "@/components/booking-form";
 import { contactEmail, profileRoles } from "@/lib/site-content";
 import { ReelGallery } from "@/components/reel-gallery";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
   title: "Speaking & Mentorship",
@@ -14,9 +15,10 @@ export const metadata: Metadata = {
 
 export default function SpeakingPage() {
   return (
+    <PageTransition>
     <main id="main-content" className="content-page speaking-page">
       <header className="page-heading shell">
-        <h1>Speaking & mentorship.</h1>
+        <h1 data-split>Speaking & mentorship.</h1>
         <p>Conversations about business, people and the future we want to build.</p>
       </header>
 
@@ -69,5 +71,6 @@ export default function SpeakingPage() {
         <BookingForm />
       </section>
     </main>
+    </PageTransition>
   );
 }

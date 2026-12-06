@@ -18,7 +18,7 @@ import { navigation } from "@/lib/site-content";
 export function HeaderNavigation() {
   const pathname = usePathname();
   return (
-    <header className="site-header shell">
+    <header className="site-header shell" style={{ viewTransitionName: "site-header" }}>
       <Link href="/" className="publication-brand" aria-label="France — home">
         <span className="brand-name" translate="no">France</span>
         <span className="brand-byline" translate="no">Olga France Blas-Obias</span>
@@ -34,7 +34,7 @@ export function HeaderNavigation() {
           </Link>
         ))}
       </nav>
-      <Link className="header-contact" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact <ArrowUpRight size={17} aria-hidden="true" /></Link>
+      <Link className="header-contact" data-magnetic="0.25" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact <ArrowUpRight size={17} aria-hidden="true" /></Link>
       <MobileNavigation pathname={pathname} />
     </header>
   );

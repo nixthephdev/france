@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ShareButton } from "@/components/share-button";
 import { articles, readingMinutes } from "@/lib/site-content";
+import { PageTransition } from "@/components/motion/page-transition";
 
 type InsightPageProps = {
   params: Promise<{ slug: string }>;
@@ -38,6 +39,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
   const minutes = readingMinutes(article.body);
 
   return (
+    <PageTransition>
     <main id="main-content" className="reading-page article-page shell">
       <div className="reading-progress" aria-hidden="true" />
       <Link className="reading-back" href="/insights">
@@ -46,7 +48,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
       <article>
         <header className="article-header">
-          <h1>{article.title}</h1>
+          <h1 data-split>{article.title}</h1>
           <div className="article-toolbar">
             <p className="article-meta">{article.category} · {minutes} min read</p>
             <ShareButton title={article.title} />
@@ -77,5 +79,6 @@ export default async function InsightPage({ params }: InsightPageProps) {
         </Link>
       </aside>
     </main>
+    </PageTransition>
   );
 }

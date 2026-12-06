@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import { articles, readingMinutes, topics } from "@/lib/site-content";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
   title: "Insights — Editorial previews",
@@ -16,9 +17,10 @@ type InsightsPageProps = {
 
 export default function InsightsPage({ searchParams }: InsightsPageProps) {
   return (
+    <PageTransition>
     <main id="main-content" className="reading-page shell">
       <header className="reading-intro">
-        <h1>Insights</h1>
+        <h1 data-split>Insights</h1>
         <p>
           Exploring business, people, and purpose through strategy,
           sustainability, and shared learning.
@@ -39,6 +41,7 @@ export default function InsightsPage({ searchParams }: InsightsPageProps) {
         <FilteredInsights searchParams={searchParams} />
       </Suspense>
     </main>
+    </PageTransition>
   );
 }
 

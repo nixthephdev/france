@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { contactEmail, linkedInUrl } from "@/lib/site-content";
+import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
+    <PageTransition>
     <main id="main-content" className="content-page contact-page">
       <header className="page-heading shell">
-        <h1>Let’s start a conversation.</h1>
+        <h1 data-split>Let’s start a conversation.</h1>
         <p>A response to an idea, a speaking invitation, or a possibility to explore.</p>
       </header>
 
@@ -42,5 +44,6 @@ export default function ContactPage() {
         <Link className="text-link" href="/speaking">Speaking & mentorship<ArrowUpRight size={19} aria-hidden="true" /></Link>
       </section>
     </main>
+    </PageTransition>
   );
 }

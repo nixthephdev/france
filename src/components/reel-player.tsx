@@ -64,7 +64,7 @@ export function ReelPlayer({ title, src, poster, duration, descriptionId }: Reel
         <a href={src}>Open {title}</a>
       </video>
       {!started && (
-        <button ref={playRef} className="reel-play" type="button" onClick={play} aria-label={`${failed ? "Retry" : "Play"} ${title}`}>
+        <button ref={playRef} className="reel-play" type="button" data-cursor={failed ? "Retry" : "Play"} onClick={play} aria-label={`${failed ? "Retry" : "Play"} ${title}`}>
           <span className="reel-play-icon"><Play size={27} aria-hidden="true" /></span>
           <span className="reel-play-label">{failed ? "Try again" : "Play reel"}<span>{duration}</span></span>
         </button>
