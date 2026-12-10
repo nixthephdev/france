@@ -18,7 +18,7 @@ import { navigation } from "@/lib/site-content";
 export function HeaderNavigation() {
   const pathname = usePathname();
   return (
-    <header className="site-header shell" style={{ viewTransitionName: "site-header" }}>
+    <header className="site-header" style={{ viewTransitionName: "site-header" }}>
       <Link href="/" className="publication-brand" aria-label="France — home">
         <span className="brand-name" translate="no">France</span>
         <span className="brand-byline" translate="no">Olga France Blas-Obias</span>

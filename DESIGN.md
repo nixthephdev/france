@@ -1,69 +1,72 @@
 ---
 name: "France"
-description: "An open editorial portrait introducing ideas about business, people and purpose."
+description: "Ember: an ember-lit dark portrait panel introducing ideas about business, people and purpose."
 colors:
-  background: "#fbf9f5"
-  foreground: "#29241e"
-  text-secondary: "#5f564c"
-  surface: "#e9e0d5"
-  accent: "#294b76"
-  accent-hover: "#1e3859"
-  accent-ink: "#294b76"
-  line: "#d7cfc4"
+  background: "#0a0807"
+  foreground: "#f5f0e8"
+  text-secondary: "#a1978b"
+  muted-ink: "#7f776e"
+  surface: "#171310"
+  accent: "#f2b05e"
+  accent-hover: "#f7c784"
+  accent-ink: "#f2b05e"
+  on-accent: "#1a1006"
+  line: "#2b2420"
   white: "#fffefd"
-  canvas: "#f3eee6"
+  canvas: "#13100d"
   sky: "#cbdcf0"
-  blue-wash: "#e9eff7"
-  reel-ground: "#203d5b"
-  reel-secondary: "#d6e3f0"
+  blue-wash: "#13233a"
+  reel-ground: "#120e0b"
+  reel-secondary: "#b9afa3"
   gold: "#f1d89c"
-  tap-highlight: "#294b7626"
+  panel-edge: "#ffffff14"
+  tap-highlight: "#f2b05e2e"
   reel-play-shadow: "#172c3e40"
 typography:
   hero:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(42px, 4.4vw, 64px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   hero-mobile:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(33px, 8.5vw, 50px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   display:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(48px, 6vw, 80px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(32px, 3.4vw, 48px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   article-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(42px, 5.4vw, 72px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   insight-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(28px, 3vw, 39px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   conversation-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(35px, 3.3vw, 47px)"
     fontWeight: 400
     lineHeight: 1.12
     letterSpacing: "-0.025em"
   contact-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(30px, 3.4vw, 46px)"
     fontWeight: 400
     lineHeight: 1.12
@@ -75,19 +78,19 @@ typography:
     lineHeight: 1.4
     letterSpacing: "-0.025em"
   brand:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "39px"
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.025em"
   footer-brand:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "35px"
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   journal-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "30px"
     fontWeight: 400
     lineHeight: 1.2
@@ -129,7 +132,7 @@ typography:
     lineHeight: 1.3
     letterSpacing: "-0.025em"
   reel-title:
-    fontFamily: "Baskervville, serif"
+    fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "27px"
     fontWeight: 400
     lineHeight: 1.25
@@ -295,6 +298,18 @@ components:
 ---
 
 # Design System: France
+
+## Ember direction (December 2026): read this first
+
+The Ember reskin supersedes the light editorial palette and the serif headings described in the older sections below. Where they conflict, this section wins. The colour tokens and font families in the frontmatter are current. Heading roles that list weight 400 now render at 500.
+
+- **Ground and glow.** A warm black ground carries an ember-gold radial glow (`--ember`, taken from the gold she wears). Powder blue (`--sky`, from her dress) is kept for the portrait card and one card tone. Amber (`--accent`) fills actions, and text on it uses `--on-accent`, never white.
+- **Type.** Hanken Grotesk sets everything; Baskervville is no longer loaded. Headings use weight 500 with tight tracking. Two-tone headlines wrap their second half in `.tone-muted`.
+- **Panels.** The hero and the closing invitation are rounded ember-lit panels (28px corners, `--panel-edge` hairline). The hero pairs a two-tone headline with a 4:5 portrait card that leans toward the pointer. On scroll, the whole panel tips back in 3D (`hero.tsx`). The glow breathes slowly in CSS, and reduced motion stops it.
+- **Chrome.** The header is a floating glass pill (sticky, blurred) with an ember-dot wordmark and an amber Contact pill. Buttons are pills: amber (`.reading-button`) or glass (`.ghost-button`).
+- **Tones.** `tone-canvas` is a dark surface with a hairline, `tone-sky` is powder blue with navy text, `tone-gold` is an amber gradient with dark text, and `tone-ink` is black with an ember corner glow.
+- **Depth.** Shadows and glows are now part of the look on the hero card, the header pill and the invite button. Journal rows and experience groups stay flat.
+- **Provenance.** The vibe was inspired by a Premium Jiro template. No copy, logo, section sequence or social-proof claim was carried over, so don't add "trusted by" figures or invented metrics.
 
 ## Overview
 

@@ -131,7 +131,7 @@ export function CareerJourney() {
         <div className="journey-track">
           <div className="journey-panel journey-intro">
             <p className="eyebrow">Her story, chapter by chapter</p>
-            <h2 id="journey-title" data-split>From healthcare to purposeful growth.</h2>
+            <h2 id="journey-title" data-split>From healthcare <span className="tone-muted">to purposeful growth.</span></h2>
             <p className="journey-intro-text">
               From registered nurse to founder, mentor and advisor: helping businesses grow in ways that are good for people and the planet.
             </p>

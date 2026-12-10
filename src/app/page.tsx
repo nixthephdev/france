@@ -45,7 +45,7 @@ export default function Home() {
           <div className="journal-heading">
             <div>
               <p className="eyebrow" data-reveal>The journal</p>
-              <h2 id="insights-title" data-split>Ideas on the way we build, lead and grow.</h2>
+              <h2 id="insights-title" data-split>Ideas on the way we build, <span className="tone-muted">lead and grow.</span></h2>
             </div>
             <Link className="text-link" href="/insights" data-reveal>View all insights<ArrowRight size={18} aria-hidden="true" /></Link>
           </div>

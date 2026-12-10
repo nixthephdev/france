@@ -42,7 +42,7 @@ export function PillarStack() {
     <section ref={rootRef} className="stack-section shell" aria-labelledby="pillars-title">
       <div className="stack-heading">
         <p className="eyebrow" data-reveal>Four threads</p>
-        <h2 id="pillars-title" data-split>What France champions.</h2>
+        <h2 id="pillars-title" data-split>What France <span className="tone-muted">champions.</span></h2>
         <p data-reveal>Everything she builds, advises and writes about comes back to these.</p>
       </div>
       <ol className="stack-list">
