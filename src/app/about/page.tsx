@@ -11,7 +11,7 @@ import { PageTransition } from "@/components/motion/page-transition";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet Olga France Blas-Obias: speaker, health and sustainability advisor, digital marketer, growth strategist and community builder.",
+  description: "Meet Olga France Blas-Obias: registered nurse turned growth strategist, TEDx speaker and United Nations Sustainability Honorary Advisor.",
 };
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
     <main id="main-content" className="content-page profile-page">
       <header className="page-heading shell">
         <h1 data-split>About France.</h1>
-        <p>Growing businesses, people and purpose.</p>
+        <p>Nurse by training. Growth strategist by trade. Advocate by choice.</p>
       </header>
 
       <section className="about-section shell section-space" aria-labelledby="profile-title">
@@ -38,6 +38,8 @@ export default function AboutPage() {
         <div>
           <h2 id="profile-title" className="profile-name" translate="no">Olga France Blas-Obias</h2>
           <p className="about-lead">{profileRoles[0]}</p>
+          {/* Her own words, from her LinkedIn profile. */}
+          <blockquote className="about-quote">“I once dreamed of healing through medicine. Today, I heal through prevention.”</blockquote>
           <ul className="about-roles" aria-label="Professional background">
             {profileRoles.slice(1).map((role) => <li key={role}>{role}</li>)}
           </ul>

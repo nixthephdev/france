@@ -15,13 +15,13 @@ export default function ContactPage() {
     <main id="main-content" className="content-page contact-page">
       <header className="page-heading shell">
         <h1 data-split>Let’s start a conversation.</h1>
-        <p>A response to an idea, a speaking invitation, or a possibility to explore.</p>
+        <p>Speaking invitations, mentorship and collaborations all begin the same way: one short email.</p>
       </header>
 
       <section className="contact-section shell" aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title">Connect directly.</h2>
-          <p>Send France an email or reach out on LinkedIn.</p>
+          <p>Email France or reach out on LinkedIn. Say what you’re planning and when, and the conversation can start from there.</p>
           <p className="contact-email-note">The email button opens your email app.</p>
         </div>
         <div className="contact-actions">

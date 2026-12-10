@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { gsap, markIntroDone, useGSAP } from "@/lib/gsap";
 
-const WORD = "France";
+// Her brand name, as on her verified Facebook page.
+const WORD = "Oh France";
 
 /**
  * Full-screen intro shown once per page load. It covers the server-rendered page until
@@ -65,7 +66,7 @@ export function Preloader() {
       <p className="preloader-word">
         {WORD.split("").map((letter, index) => (
           <span className="preloader-mask" key={index}>
-            <span className="preloader-letter">{letter}</span>
+            <span className="preloader-letter">{letter === " " ? " " : letter}</span>
           </span>
         ))}
       </p>

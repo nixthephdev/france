@@ -26,4 +26,22 @@ export const reels = [
     poster: "/images/france-green-earth-poster.jpg",
     duration: "1:01",
   },
+  {
+    id: "tourism",
+    title: "Tourism and the impact we leave",
+    context: "A talk on responsible travel",
+    description: "France speaks on stage about travel closer to home, such as Caramoan, and the impact tourism leaves behind. Original on-screen captions are retained.",
+    src: "/videos/france-tourism.mp4",
+    poster: "/images/france-tourism-poster.jpg",
+    duration: "1:21",
+  },
+  {
+    id: "learn2lead",
+    title: "Learn2Lead Sustainability, Cohort 5",
+    context: "With Sustainability PH",
+    description: "Moments from a Learn2Lead Sustainability event, including France speaking on stage. Other speakers and participants also appear.",
+    src: "/videos/france-learn2lead.mp4",
+    poster: "/images/france-learn2lead-poster.jpg",
+    duration: "1:20",
+  },
 ] as const;

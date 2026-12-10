@@ -41,9 +41,9 @@ export function PillarStack() {
   return (
     <section ref={rootRef} className="stack-section shell" aria-labelledby="pillars-title">
       <div className="stack-heading">
-        <p className="eyebrow" data-reveal>Four threads</p>
-        <h2 id="pillars-title" data-split>What France <span className="tone-muted">champions.</span></h2>
-        <p data-reveal>Everything she builds, advises and writes about comes back to these.</p>
+        <p className="eyebrow" data-reveal>What she stands for</p>
+        <h2 id="pillars-title" data-split>Four ideas <span className="tone-muted">she brings into every room.</span></h2>
+        <p data-reveal>Everything she builds, advises and writes about comes back to these. Choose one to read her thinking.</p>
       </div>
       <ol className="stack-list">
         {topics.map((topic, index) => (

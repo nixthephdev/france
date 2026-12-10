@@ -97,7 +97,7 @@ export function BookingForm() {
       </label>
 
       <div className="booking-submit">
-        <button type="submit" className="reading-button">Prepare invitation email<ArrowUpRight size={19} aria-hidden="true" /></button>
+        <button type="submit" className="reading-button">Prepare my invitation<ArrowUpRight size={19} aria-hidden="true" /></button>
         <p>Opens your email app with the details filled in.</p>
       </div>
     </form>

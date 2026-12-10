@@ -30,14 +30,14 @@ const chapters: Chapter[] = [
     year: "2012",
     dates: "2012 – 2017",
     title: "Healthcare sales",
-    text: "Sales and accounts at AstraZeneca, then Pfizer, across primary care, hospital and national accounts.",
+    text: "Sales and key accounts at AstraZeneca, then Pfizer, where she grew territory sales by 231% and was named Asia Pacific Brand Messaging Champion in 2017.",
     tone: "sky",
   },
   {
-    year: "2022",
-    dates: "2022 & 2023",
-    title: "Brand messaging champion",
-    text: "Named Nestlé’s Brand Messaging Champion two years running, for delivering the right message to key stakeholders.",
+    year: "2018",
+    dates: "2018 – 2023",
+    title: "Nutrition at Nestlé",
+    text: "Regional Account Lead, opening new accounts across Bicol, named Brand Messaging Champion in 2022 and 2023, and hosting company events for more than 1,000 people.",
     tone: "gold",
   },
   {
@@ -131,9 +131,9 @@ export function CareerJourney() {
         <div className="journey-track">
           <div className="journey-panel journey-intro">
             <p className="eyebrow">Her story, chapter by chapter</p>
-            <h2 id="journey-title" data-split>From healthcare <span className="tone-muted">to purposeful growth.</span></h2>
+            <h2 id="journey-title" data-split>From healthcare <span className="tone-muted">to the Global Goals.</span></h2>
             <p className="journey-intro-text">
-              From registered nurse to founder, mentor and advisor: helping businesses grow in ways that are good for people and the planet.
+              Five chapters, one thread: care for people, carried from healthcare into business and sustainability.
             </p>
             <span className="journey-hint" aria-hidden="true">Keep scrolling<ArrowRight size={18} /></span>
           </div>

@@ -309,6 +309,8 @@ The Ember reskin supersedes the light editorial palette and the serif headings d
 - **Chrome.** The header is a floating glass pill (sticky, blurred) with an ember-dot wordmark and an amber Contact pill. Buttons are pills: amber (`.reading-button`) or glass (`.ghost-button`).
 - **Tones.** `tone-canvas` is a dark surface with a hairline, `tone-sky` is powder blue with navy text, `tone-gold` is an amber gradient with dark text, and `tone-ink` is black with an ember corner glow.
 - **Depth.** Shadows and glows are now part of the look on the hero card, the header pill and the invite button. Journal rows and experience groups stay flat.
+- **Cursor trail.** `cursor-trail.tsx` draws a shining ember ribbon behind the mouse: a white-hot gold head fading through amber to an ember tail, with one continuous additive halo and a spark at the tip. It appears only over `[data-trail]` areas (the hero and the closing invitation panel) and never over reading content. It runs only for a mouse with motion allowed, and the canvas redraws only while a trail exists.
+- **Conversion components (see docs/messaging-strategy.md).** These are `.hero-proof` (credentials beside the buttons), `.proof-stats` (four facts; `data-count` counts each number up on scroll), the `.door` cards (one per visitor type, with the amber `.door-featured` card as the default) and the `.steps-card` amber timeline beside the speaking form.
 - **Provenance.** The vibe was inspired by a Premium Jiro template. No copy, logo, section sequence or social-proof claim was carried over, so don't add "trusted by" figures or invented metrics.
 
 ## Overview
@@ -384,7 +386,7 @@ The topic index uses four desktop columns and two phone columns. The journal pla
 
 Dedicated profile, speaking and projects layouts use two columns before stacking below (720px). The profile photograph stays visible on its dedicated mobile page. Experience groups put an organisation column beside a wider roles column, then stack at the same breakpoint. Insight rows put metadata beside copy, then stack it. Contact becomes vertical below (850px); footer and next-page invitations stack below (720px). Desktop navigation becomes a modal mobile sheet below (850px); the sheet is (75%) wide, capped at (24rem) from the library's (640px) breakpoint.
 
-Reel galleries use three equal columns with a gap (40px), capped at (1000px). Their introduction places a heading beside supporting copy. Below (720px), that introduction stacks and the reels form one column, capped at (350px), with a gap (38px). Each player reserves a portrait picture (9:16) plus a fixed control rail (72px) below it. The About album uses two equal columns with a gap (40px), capped at (920px); it stacks with a gap (32px) on phones. Photo windows retain their portrait ratio (3:4), while captions remain outside the image.
+Reel galleries wrap up to three equal reels per row with a gap (40px), capped at (1000px); a shorter last row stays centred. The homepage shows three (TEDx, tourism, panel) and Speaking shows all five. Their introduction places a heading beside supporting copy. Below (720px), that introduction stacks and the reels form one column, capped at (350px), with a gap (38px). Each player reserves a portrait picture (9:16) plus a fixed control rail (72px) below it. The About album uses two equal columns with a gap (40px), capped at (920px); it stacks with a gap (32px) on phones. Photo windows retain their portrait ratio (3:4), while captions remain outside the image.
 
 ## Elevation & Depth
 
@@ -426,7 +428,7 @@ The publication name uses Baskervville above a small Hanken byline. Desktop link
 
 ### Experience disclosures
 
-Native details/summary elements show supplied role details, with a minimum summary target (44px), inline SVG chevron rotating when open, underline hover and visible focus. Organisation headings and role titles use Hanken. Fourteen roles are grouped by organisation on the About page. Their content is supplied profile material.
+Native details/summary elements show supplied role details, with a minimum summary target (44px), inline SVG chevron rotating when open, underline hover and visible focus. Organisation headings and role titles use Hanken. Seventeen roles across fourteen organisations are grouped on the About page. Their content is supplied profile material.
 
 ### Reel gallery and player
 

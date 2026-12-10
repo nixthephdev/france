@@ -17,7 +17,7 @@ Verify source coverage, meaningful date markup, collapsed and expanded layouts, 
 ## Verification
 
 - ESLint and production build, including TypeScript compilation, passed.
-- The rendered page contains all 11 supplied organisations and 14 roles, including the grouped Green Earth and Pfizer roles.
+- The rendered page contains all 14 supplied organisations and 17 roles, including the grouped Green Earth and Pfizer roles. Nestlé, Capvision and the franchising company were added from the LinkedIn profile PDF (10 December 2026).
 - Date values use month/year time elements. No duration totals are calculated.
 - All responsibility disclosures open independently; Enter and Space toggle correctly, with the existing visible focus outline.
 - Collapsed and fully expanded layouts have no horizontal overflow at 320, 390, 768 and 1440px.

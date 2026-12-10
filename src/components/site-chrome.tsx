@@ -21,8 +21,8 @@ export function SiteFooter() {
   return (
     <footer className="site-footer shell">
       <div>
-        <Link className="footer-brand" href="/">
-          France
+        <Link className="footer-brand" href="/" translate="no">
+          Oh France
         </Link>
         <p>Growing businesses, people and purpose.</p>
       </div>

@@ -19,8 +19,8 @@ export function HeaderNavigation() {
   const pathname = usePathname();
   return (
     <header className="site-header" style={{ viewTransitionName: "site-header" }}>
-      <Link href="/" className="publication-brand" aria-label="France — home">
-        <span className="brand-name" translate="no">France</span>
+      <Link href="/" className="publication-brand" aria-label="Oh France — home">
+        <span className="brand-name" translate="no">Oh France</span>
         <span className="brand-byline" translate="no">Olga France Blas-Obias</span>
       </Link>
       <nav className="desktop-navigation" aria-label="Main navigation">
@@ -59,7 +59,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
       </SheetTrigger>
       <SheetContent className="mobile-navigation">
         <SheetHeader>
-          <SheetTitle className="menu-title">France</SheetTitle>
+          <SheetTitle className="menu-title" translate="no">Oh France</SheetTitle>
           <SheetDescription>
             Perspectives on business, people and purpose.
           </SheetDescription>

@@ -1,16 +1,18 @@
 import { reels } from "@/lib/reels";
 import { ReelPlayer } from "@/components/reel-player";
 
-export function ReelGallery({ id = "reels" }: { id?: string }) {
+/** `only` picks a subset by id (the homepage shows three); without it, every reel is shown. */
+export function ReelGallery({ id = "reels", only }: { id?: string; only?: readonly string[] }) {
+  const shown = only ? reels.filter((reel) => only.includes(reel.id)) : reels;
   return (
     <section className="reel-section" aria-labelledby={`${id}-title`}>
       <div className="shell section-space">
         <div className="reel-introduction">
-          <h2 id={`${id}-title`} data-split>In her own words.</h2>
-          <p data-reveal>Short excerpts from France’s talks and conversations. Choose a reel to play with sound.</p>
+          <h2 id={`${id}-title`} data-split>See France <span className="tone-muted">on stage.</span></h2>
+          <p data-reveal>Excerpts from her talks, panels and events. Press play, sound on.</p>
         </div>
         <div className="reel-grid" data-reveal="stagger">
-          {reels.map(reel => (
+          {shown.map(reel => (
             <figure className="reel-figure" id={`${id}-${reel.id}`} key={reel.id}>
               <ReelPlayer {...reel} descriptionId={`${id}-${reel.id}-description`} />
               <figcaption>

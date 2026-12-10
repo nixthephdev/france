@@ -65,7 +65,8 @@ export const education = [
   },
 ];
 
-// Two of fourteen honours visible on the supplied LinkedIn screenshot.
+// From the supplied LinkedIn honours screenshot and the LinkedIn profile PDF (10 December 2026).
+// Years appear only where the source gives them.
 export const honors = [
   {
     title: "Nestlé Brand Messaging Champion",
@@ -80,6 +81,30 @@ export const honors = [
     year: "2020",
     detail: "Marketing analytics.",
   },
+  {
+    title: "Brand Messaging Champion and Sales Growth Award, Asia Pacific",
+    issuer: "Pfizer",
+    year: "2017",
+    detail: "Messaging Champion of the Asia Pacific Region Brand Messaging Competition in Hong Kong.",
+  },
+  {
+    title: "Annual Sales Achiever for Excellence Award",
+    issuer: "Pfizer",
+    year: "Twice",
+    detail: "Received in two separate years.",
+  },
+  {
+    title: "Cum Laude, Dean’s Lister and President’s Lister",
+    issuer: "Academic honours",
+    year: "",
+    detail: "Academic distinctions.",
+  },
+  {
+    title: "Batch Salutatorian and University President’s Service Medal",
+    issuer: "Academic honours",
+    year: "",
+    detail: "Academic and service distinctions.",
+  },
 ];
 
 // Summarised from the supplied experience descriptions in experience.ts.
@@ -88,13 +113,13 @@ export const ventures = [
     name: "TeamViser Co.",
     role: "Founder · Since 2024",
     description:
-      "A consulting practice guiding individuals and entrepreneurs toward purpose-driven careers, with business health assessments, growth roadmaps and hands-on mentorship.",
+      "A consulting firm guiding individuals and entrepreneurs toward a Passion-Driven Career™ and supporting businesses with personalised Vision-to-Action Mentorship™: business health pre-assessments, actionable roadmaps and hands-on progress reviews.",
   },
   {
     name: "The Green Earth Group",
     role: "Chief Growth Partner · Since 2024",
     description:
-      "A purpose-driven collective promoting healthier living and sustainable growth through plant-based food, farm-to-table systems and community initiatives.",
+      "A purpose-driven collective since 2006, behind Green Earth Café, Green Earth Farmcafé, Green Earth Residences, Healthy Creations and The Origins: plant-based dining, wellness and conscious entrepreneurship from farm to table and back to the farm.",
   },
 ];
 

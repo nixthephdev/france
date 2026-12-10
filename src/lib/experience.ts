@@ -12,8 +12,9 @@ type ExperienceOrganisation = {
   roles: ExperienceRole[];
 };
 
-// Roles and month/year dates come from the user's LinkedIn Experience screenshots.
-// Descriptions are concise summaries of that supplied text, not added credentials.
+// Roles and month/year dates come from the user's LinkedIn Experience screenshots and the LinkedIn
+// profile PDF supplied on 10 December 2026. Descriptions are concise summaries of that supplied text,
+// not added credentials.
 // null endDate records "Present" in the supplied profile; no stale tenure totals.
 export const experience: ExperienceOrganisation[] = [
   {
@@ -52,7 +53,7 @@ export const experience: ExperienceOrganisation[] = [
       endDate: null,
       employmentType: "Part-time",
       description: [
-        "Connects international sustainability frameworks with practical, local action for businesses and institutions.",
+        "Connects international sustainability frameworks with practical, local action, helping leaders, businesses and institutions align their goals with the SDGs so sustainability becomes a culture and a long-term strategy rather than a one-off project.",
         "Focuses on SDGs 3, 12 and 13: health and well-being, responsible consumption and production, and climate action, including the connections between nutrition, health and sustainability.",
       ],
     }],
@@ -66,8 +67,8 @@ export const experience: ExperienceOrganisation[] = [
       endDate: null,
       employmentType: "Full-time",
       description: [
-        "Guides individuals and entrepreneurs through business health assessments, customer experience strategies, retention, marketing and sales planning, and action-oriented mentorship.",
-        "Supports business owners and founders with practical roadmaps, advice and hands-on consulting for sustainable growth.",
+        "Founded a consulting firm guiding individuals and entrepreneurs toward a Passion-Driven Career™ and supporting businesses with personalised Vision-to-Action Mentorship™.",
+        "Leads business health pre-assessments, customer flow and experience strategies, activation plans and engagement frameworks, with actionable roadmaps, hands-on consulting and progress reviews for sustainable growth.",
       ],
     }],
   },
@@ -81,7 +82,7 @@ export const experience: ExperienceOrganisation[] = [
         endDate: null,
         employmentType: "Part-time",
         description: [
-          "Leads business growth and operational work across plant-based food service, farm-to-table systems, production and revenue streams.",
+          "Leads business growth for a purpose-driven collective founded in 2006, spanning Green Earth Café, Green Earth Farmcafé, Green Earth Residences, Healthy Creations and The Origins: a fully plant-based, farm-to-table-to-farm system.",
           "Develops ESG-driven sustainability initiatives and partnerships, supports launches and community engagement, and mentors cross-functional teams.",
         ],
       },
@@ -133,7 +134,45 @@ export const experience: ExperienceOrganisation[] = [
       endDate: "2024-03",
       employmentType: "Freelance",
       description: [
-        "Industry expert in GLG's insight network, which connects business decision-makers with people who have first-hand industry experience.",
+        "Industry expert in GLG's insight network, which connects business decision-makers with people who have first-hand industry experience, as a consulting member of its Asia Pacific council.",
+      ],
+    }],
+  },
+  {
+    id: "capvision",
+    name: "Capvision",
+    roles: [{
+      title: "Strategic Consultant",
+      startDate: "2023-11",
+      endDate: "2023-12",
+      description: [
+        "Advised multinational healthcare companies on market entry, pricing and distribution strategies in emerging markets.",
+      ],
+    }],
+  },
+  {
+    id: "franchising",
+    name: "Franchising company",
+    roles: [{
+      title: "Director of Franchise Management",
+      startDate: "2023-06",
+      endDate: "2023-10",
+      description: [
+        "Oversaw franchise management and brand standards across business development, training and onboarding, quality control, marketing and compliance.",
+      ],
+    }],
+  },
+  {
+    id: "nestle",
+    name: "Nestlé",
+    roles: [{
+      title: "Regional Account Lead",
+      startDate: "2018-01",
+      endDate: "2023-06",
+      description: [
+        "Led regional nutrition accounts with key consultants, nutritionist-dietitians and partner distributors, opening new private and government accounts across the Bicol region.",
+        "Brand Champion and product trainer for flagship nutrition brands, and co-lead of the NHS 2022 and 2023 National Kick-Off Conference.",
+        "Hosted Nestlé events including the Nutritherapy Forum (2022) and the Nestlé Service Awards (2021), attended by more than 1,000 employees.",
       ],
     }],
   },
@@ -147,6 +186,7 @@ export const experience: ExperienceOrganisation[] = [
         endDate: "2017-12",
         description: [
           "Supported product demand and key account relationships in rheumatology and immunology, working with healthcare professionals and business partners.",
+          "Recognised in March 2017 as Messaging Champion of the Asia Pacific Region Brand Messaging Competition in Hong Kong.",
         ],
       },
       {
@@ -155,6 +195,7 @@ export const experience: ExperienceOrganisation[] = [
         endDate: "2016-07",
         description: [
           "Worked with the national hospital accounts team, handling key hospital accounts and pharmaceutical product promotion.",
+          "Grew territory sales by 231% against the previous year and reached 134.4% of the 2015 year-to-date target; her territory won the 2015 Q3 Ace of the Quarter Award.",
         ],
       },
       {
@@ -163,6 +204,7 @@ export const experience: ExperienceOrganisation[] = [
         endDate: "2015-03",
         description: [
           "Worked as a Professional Healthcare Representative in the national primary care team, handling hospital and medical-centre accounts in Metro Manila.",
+          "Named Best PHR Trainee, Best in Product Knowledge and Best in Product Detailing for the pain team.",
         ],
       },
     ],
@@ -206,15 +248,15 @@ export const chapters = [
     id: "growth",
     label: "Founder, growth & mentorship",
     years: "2023 – Present",
-    summary: "Founding TeamViser Co., growing The Green Earth Group and mentoring Filipino entrepreneurs.",
-    organisations: ["teamviser", "green-earth-group", "go-negosyo", "glg"],
+    summary: "Founding TeamViser Co., growing The Green Earth Group, mentoring Filipino entrepreneurs and advising on strategy.",
+    organisations: ["teamviser", "green-earth-group", "go-negosyo", "glg", "capvision", "franchising"],
   },
   {
     id: "foundations",
-    label: "Foundations in healthcare",
-    years: "2012 – 2017",
-    summary: "Healthcare sales and key accounts at Pfizer and AstraZeneca, after early work in operations research.",
-    organisations: ["pfizer", "astrazeneca", "rise-lending"],
+    label: "Foundations in health & nutrition",
+    years: "2012 – 2023",
+    summary: "Key accounts and brand work at Nestlé, Pfizer and AstraZeneca, after early work in operations research.",
+    organisations: ["nestle", "pfizer", "astrazeneca", "rise-lending"],
   },
 ].map((chapter) => ({
   ...chapter,

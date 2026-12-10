@@ -66,7 +66,7 @@ export function HomeHero() {
   );
 
   return (
-    <section ref={rootRef} className="hero" aria-labelledby="hero-title">
+    <section ref={rootRef} className="hero" aria-labelledby="hero-title" data-trail>
       <div className="hero-panel">
         <div className="hero-glow" aria-hidden="true" />
 
@@ -77,21 +77,27 @@ export function HomeHero() {
               <span className="hero-kicker-divider" aria-hidden="true" />
               <RoleCycle roles={["Entrepreneur", "Strategic mentor", "TEDx speaker", "Sustainability advisor"]} />
             </p>
+            {/* Messaging: a four-word promise, then who it is for, then proof beside the decision. See docs/messaging-strategy.md. */}
             <h1 id="hero-title" className="hero-title">
-              Growing businesses, <span className="tone-muted">people and purpose.</span>
+              Growth that <span className="tone-muted">does good.</span>
             </h1>
             <p className="hero-lede hero-fade">
-              Speaker, advisor and growth strategist helping businesses grow in ways that are good for people and the
-              planet.
+              France helps founders, organisations and audiences grow in ways that are good for business, for people
+              and for the planet.
             </p>
             <div className="hero-actions hero-fade">
               <Link className="reading-button" href="/insights" data-magnetic="0.3">
-                Read insights<ArrowRight size={18} aria-hidden="true" />
+                Read her insights<ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link className="ghost-button" href="/about">
-                Meet France<ArrowUpRight size={18} aria-hidden="true" />
+              <Link className="ghost-button" href="/speaking#invite">
+                Invite France to speak<ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
+            <ul className="hero-proof hero-fade" aria-label="Credentials">
+              <li>TEDx speaker</li>
+              <li>United Nations Sustainability Honorary Advisor</li>
+              <li>3× Brand Messaging Champion</li>
+            </ul>
           </div>
 
           <div className="hero-card">

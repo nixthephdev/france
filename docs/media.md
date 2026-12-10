@@ -13,6 +13,8 @@ The user supplied five downloaded photographs and six Facebook reels for the web
 | public/images/france-tedx-poster.jpg | 720 × 1280 | Exact frame at 9 seconds of the TEDx web reel |
 | public/images/france-panel-poster.jpg | 720 × 1280 | Exact frame at 30 seconds of the panel web reel |
 | public/images/france-green-earth-poster.jpg | 720 × 1280 | Exact frame at 14 seconds of the Green Earth web reel |
+| public/images/france-pill-mentor.jpg | 576 × 240 | Homepage manifesto pill beside "mentors". Straight pixel crop (x 0, y 1100) of france-go-negosyo.jpg, no retouching |
+| public/images/france-pill-planet.jpg | 312 × 130 | Homepage manifesto pill beside "the planet". Straight pixel crop (x 144, y 588) of france-green-earth-poster.jpg, no retouching |
 
 Next.js Image generates responsive sources. The hero cutout is preloaded and reserves its display area; supporting photography loads lazily. The original source JPEGs remain unchanged. The PNG is a generated derivative, not a claim of pixel-identical extraction: it removes the interior background for a transparent silhouette while preserving the supplied identity, dress and existing crop. No body extension was requested. Its alpha channel was checked, its embedded prompt retained, and the rendered result inspected on the warm studio canvas.
 
@@ -28,7 +30,11 @@ The user explicitly requested yesterday's downloads, inspected locally from Down
 | --- | --- | --- | --- |
 | public/videos/france-tedx.mp4 | b0eac301-de66-4303-a86c-01d454b1fbef.mp4 | 1:08 | Home and Speaking |
 | public/videos/france-panel.mp4 | f286f154-c9fb-45db-94ac-8f512f042607.mp4 | 0:32 | Home and Speaking |
-| public/videos/france-green-earth.mp4 | Facebook.mp4 | 1:01 | Home and Speaking |
+| public/videos/france-green-earth.mp4 | Facebook.mp4 | 1:01 | Speaking and Projects |
+| public/videos/france-tourism.mp4 | 3b715e4b-06f3-400b-81dc-1aacb518aef5.mp4 | 1:21 | Home and Speaking |
+| public/videos/france-learn2lead.mp4 | 2f2cdd84-a3ad-4a37-9d12-222a9d88274c.mp4 | 1:20 | Speaking |
+
+**Added 10 December 2026.** The two sources were 1080 × 1920 VP9 downloads, which Safari and iPhones don't play reliably. Installing FFmpeg was declined, so they were converted with the already-installed VLC: x264 High profile at CRF 26, scaled to 720 × 1280, AAC 128 kbps, with the MP4 fast-start layout checked. Framing and the source's on-screen captions are kept. Posters are exact frames, rendered by Chrome and saved as JPEG: tourism at 17 s, Learn2Lead at 52 s (chosen so the venue's lectern logo is small). **Before launch, listen to both for background music added on Facebook.** A licensed song there doesn't cover use on her website.
 
 FFmpeg creates 720 × 1280 H.264/yuv420p MP4s with AAC audio and fast-start metadata, preserving full framing, audio and the source's on-screen captions. Total selected web-video payload is about 27.2 MiB, fetched only when a visitor chooses playback; the page does not preload MP4 data. Original downloaded files remain unchanged. Exact-frame poster extraction uses FFmpeg, not AI image generation. MP4 comments retain source filenames and transformation context; JPEG poster comments retain source and extraction time.
 

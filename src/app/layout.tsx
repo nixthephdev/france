@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { Preloader } from "@/components/motion/preloader";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PointerEffects } from "@/components/motion/pointer-effects";
+import { CursorTrail } from "@/components/motion/cursor-trail";
 import { ScrollEffects } from "@/components/motion/scroll-effects";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -18,11 +19,11 @@ const hanken = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "France | Insights on Business, People and Purpose",
-    template: "%s | France",
+    default: "Oh France | Olga France Blas-Obias, TEDx Speaker & Growth Strategist",
+    template: "%s | Oh France",
   },
   description:
-    "Explore perspectives on entrepreneurship, business strategy, sustainability, and mentorship from Olga France Blas-Obias.",
+    "TEDx speaker and UN Sustainability Honorary Advisor helping businesses grow in ways that are good for people and the planet.",
 };
 export const viewport: Viewport = { themeColor: "#0a0807" };
 
@@ -37,6 +38,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <CursorTrail />
         <PointerEffects />
         <Suspense fallback={null}>
           <ScrollEffects />

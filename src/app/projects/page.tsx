@@ -19,7 +19,7 @@ export default function ProjectsPage() {
     <main id="main-content" className="content-page projects-page">
       <header className="page-heading shell">
         <h1 data-split>Projects & advocacy.</h1>
-        <p>The ventures, causes and collaborations behind purposeful work.</p>
+        <p>Purpose, in practice: the ventures she builds, the Global Goals she advocates and the programmes she supports.</p>
       </header>
 
       <section className="shell" aria-labelledby="ventures-title">
@@ -51,8 +51,9 @@ export default function ProjectsPage() {
       <section className="advocacy-band section-space" aria-labelledby="advocacy-title">
         <div className="shell">
           <div className="advocacy-heading">
-            <h2 id="advocacy-title">Advocacies.</h2>
-            <p>As a United Nations Sustainability Honorary Advisor, France focuses on three Sustainable Development Goals.</p>
+            {/* Headline in her own words, from her pinned Facebook post. */}
+            <h2 id="advocacy-title">From global goals <span className="tone-muted">to local tables.</span></h2>
+            <p>As a United Nations Sustainability Honorary Advisor, France helps leaders, businesses and institutions align with the SDGs, so sustainability becomes a culture and a long-term strategy, not just a project. Her focus is three goals.</p>
           </div>
           <ul className="advocacy-grid">
             {advocacies.map((item) => (
