@@ -137,7 +137,8 @@ export function HomeHero() {
                 </figcaption>
               </figure>
               <div className="hero-card-pop" aria-hidden="true">
-                <Image src={franceCutout} alt="" fill sizes="(max-width: 720px) 90vw, 420px" className="hero-card-photo" />
+                {/* Eager: it covers the whole stage, so Chrome can pick it as the LCP image; lazy loading delayed it. */}
+                <Image src={franceCutout} alt="" fill sizes="(max-width: 720px) 90vw, 420px" loading="eager" className="hero-card-photo" />
               </div>
             </div>
 

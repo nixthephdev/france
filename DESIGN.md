@@ -447,7 +447,7 @@ About places the two-photo album after professional experience, separated by a f
 
 ### Booking form
 
-The Speaking page closes with a native booking form after the reels: pill checkboxes and radios for topics and format, labelled inputs, and a submit that opens a pre-filled email (no backend yet). Selected pills use the deep-blue accent. Contact uses email and LinkedIn links.
+The Speaking page closes with a native booking form after the reels: pill checkboxes and radios for topics and format, labelled inputs, and a submit that sends the invitation through a server action and Resend once `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` are set. Until then it opens a pre-filled email. Both modes build the same email (`src/lib/invitation.ts`). A sent invitation swaps the form for an "Invitation sent." panel that takes focus. A failed send keeps what the visitor typed and points them to France's email address. Selected pills use the deep-blue accent. Contact uses email and LinkedIn links.
 
 ## Do's and Don'ts
 

@@ -1,10 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP, EASE_OUT } from "@/lib/gsap";
 
 /**
- * Declarative scroll animation for server-rendered markup. Re-scans on every route:
+ * Declarative scroll animation for server-rendered markup. Mounted inside every page by PageTransition,
+ * not in the layout: a layout effect can run before a slower page has hydrated, and splitting that page's
+ * headings then breaks hydration (it did on /speaking). Scans once per page:
  *   data-split            heading lines rise out of a mask ("chars" for letters)
  *   data-reveal           fades up; data-reveal="stagger" staggers its children
  *   data-scrub-words      words brighten as the block scrolls through the viewport
@@ -13,8 +14,6 @@ import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP, EASE_OUT } from "@/
  *   data-count            a whole number counts up from zero when it enters view
  */
 export function ScrollEffects() {
-  const pathname = usePathname();
-
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -93,7 +92,6 @@ export function ScrollEffects() {
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
       return () => mm.revert();
     },
-    { dependencies: [pathname], revertOnUpdate: true },
   );
 
   return null;

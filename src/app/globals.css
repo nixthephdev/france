@@ -279,6 +279,13 @@ section[id] { scroll-margin-top: 28px; }
 .booking-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
 .booking-submit button { border: 0; }
 .booking-submit p { font-size: 14px; color: var(--text-secondary); }
+.booking-submit button:disabled { opacity: 0.7; cursor: progress; }
+.booking-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.booking-sent { display: grid; justify-items: start; gap: 12px; padding: 36px; border: 1px solid var(--panel-edge); border-radius: 22px; background: radial-gradient(80% 120% at 100% 0%, #f08a3a2e, transparent 70%), var(--surface); }
+.booking-sent:focus { outline: none; }
+.booking-sent svg { color: var(--accent); }
+.booking-sent h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; }
+.booking-sent p { max-width: 46ch; color: var(--text-secondary); }
 .speaking-topics { list-style: none; padding: 0; margin: 28px 0 24px; font-size: 16px; }
 .speaking-topics li { padding-block: 10px; border-bottom: 1px solid var(--line); }
 .projects-section { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }

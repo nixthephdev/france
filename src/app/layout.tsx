@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Suspense } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PointerEffects } from "@/components/motion/pointer-effects";
 import { CursorTrail } from "@/components/motion/cursor-trail";
-import { ScrollEffects } from "@/components/motion/scroll-effects";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -30,7 +28,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={hanken.variable}>
+    // data-scroll-behavior: Next turns the CSS smooth scrolling off during route changes, so pages start at the top instantly.
+    <html lang="en" className={hanken.variable} data-scroll-behavior="smooth">
       <body>
         <SmoothScroll />
         <SiteHeader />
@@ -38,9 +37,6 @@ export default function RootLayout({
         <SiteFooter />
         <CursorTrail />
         <PointerEffects />
-        <Suspense fallback={null}>
-          <ScrollEffects />
-        </Suspense>
       </body>
     </html>
   );

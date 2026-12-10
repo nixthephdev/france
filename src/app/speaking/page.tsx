@@ -14,10 +14,15 @@ export const metadata: Metadata = {
   description: "Invite TEDx speaker and UN Sustainability Honorary Advisor Olga France Blas-Obias to speak on sustainability, health, entrepreneurship and growth.",
 };
 
+// The form sends directly once Resend is configured (see actions.ts); until then it opens a pre-filled email.
+const canSend = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
+
 const steps = [
   { title: "Pick your topics", text: "Choose one or more themes and a format: in person, virtual or hybrid." },
-  { title: "Add the essentials", text: "Your name, organisation, preferred date and expected audience." },
-  { title: "Send the email", text: "Your email app opens with everything filled in. Review it, then send." },
+  { title: "Add the essentials", text: "Your name, email, organisation, preferred date and expected audience." },
+  canSend
+    ? { title: "Send it", text: "It goes straight to France. No email app needed." }
+    : { title: "Send the email", text: "Your email app opens with everything filled in. Review it, then send." },
   { title: "Shape it together", text: "Agree the theme, length and format that suit your audience." },
 ];
 
@@ -74,7 +79,10 @@ export default function SpeakingPage() {
       <section className="booking-section shell section-space" id="invite" aria-labelledby="invitation-title">
         <div className="booking-introduction">
           <h2 id="invitation-title">Invite France to speak.</h2>
-          <p>A few details and about two minutes. Your email app opens with everything filled in, ready to send.</p>
+          <p>
+            A few details and about two minutes.{" "}
+            {canSend ? "Your invitation goes straight to France." : "Your email app opens with everything filled in, ready to send."}
+          </p>
           {/* Spelling out what happens next removes the uncertainty that stops people from sending. */}
           <ol className="steps-card" aria-label="How an invitation works">
             {steps.map((step, index) => (
@@ -89,7 +97,7 @@ export default function SpeakingPage() {
           </ol>
           <p className="content-note">Prefer to write freely? Email <a className="inline-link" href={`mailto:${contactEmail}`}>{contactEmail}</a> or visit the <Link className="inline-link" href="/contact">contact page</Link>.</p>
         </div>
-        <BookingForm />
+        <BookingForm canSend={canSend} />
       </section>
     </main>
     </PageTransition>
