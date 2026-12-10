@@ -57,9 +57,6 @@ export function ScrollEffects() {
             scrollTrigger: { trigger: element, start: "top 82%", end: "bottom 50%", scrub: 0.6 },
           });
           timeline.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none" });
-          element.querySelectorAll("[data-pill]").forEach((pill) => {
-            timeline.from(pill, { scale: 0, rotate: -12, ease: "back.out(2)", duration: 0.6 }, "<-0.4");
-          });
         });
 
         all("[data-parallax]").forEach((element) => {

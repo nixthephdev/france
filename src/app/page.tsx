@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-// Face-first crops of supplied photos, sized for the inline pills (see docs/media.md).
-import pillMentor from "../../public/images/france-pill-mentor.jpg";
-import pillPlanet from "../../public/images/france-pill-planet.jpg";
 import franceAvatar from "../../public/images/france-avatar.jpg";
 import { HomeHero } from "@/components/home/hero";
 import { RoleMarquee } from "@/components/home/role-marquee";
@@ -48,15 +45,6 @@ const doors = [
   },
 ];
 
-// Each pill sits beside the word it proves: mentoring at Go Negosyo, the planet at her Green Earth talk.
-function Pill({ src, position = "50% 50%" }: { src: typeof pillMentor; position?: string }) {
-  return (
-    <span className="manifesto-pill" data-pill>
-      <Image src={src} alt="" fill sizes="160px" style={{ objectPosition: position }} />
-    </span>
-  );
-}
-
 export default function Home() {
   return (
     <PageTransition>
@@ -66,8 +54,8 @@ export default function Home() {
 
         <section className="manifesto shell" aria-label="About France">
           <p className="manifesto-text" data-scrub-words>
-            France began as a registered nurse. Today she founds, mentors <Pill src={pillMentor} position="30% 50%" /> and
-            advises, helping businesses grow in ways that are good for people and the planet. <Pill src={pillPlanet} />
+            France began as a registered nurse. Today she founds, mentors and advises, helping businesses grow in ways
+            that are good for people and the planet.
           </p>
           <ul className="proof-stats" data-reveal="stagger" aria-label="France at a glance">
             {stats.map((stat) => (

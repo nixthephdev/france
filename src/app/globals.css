@@ -51,6 +51,8 @@ html {
   scrollbar-color: var(--accent) var(--background);
 }
 body {
+  /* No animation (hero tilt, marquee tapes, pins) may ever add a horizontal scrollbar. Clip keeps sticky working. */
+  overflow-x: clip;
   margin: 0;
   background: var(--background);
   color: var(--foreground);
@@ -611,12 +613,31 @@ html.has-cursor .cursor { display: block; }
 .hero-title { font-size: clamp(56px, 7.4vw, 118px); line-height: 0.95; letter-spacing: -0.05em; }
 .hero-lede { max-width: 44ch; margin-top: 26px; font-size: 18px; color: var(--text-secondary); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.hero-card { justify-self: end; width: min(100%, 410px); perspective: 1200px; }
-.hero-card-tilt { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 24px; background: var(--sky); box-shadow: 0 50px 90px -40px #000, 0 0 0 1px #ffffff1f, 0 0 80px -20px #f08a3a59; }
+/* Pop-out portrait (hero.tsx). The stage is the photo's full box; the frame starts --lift down it, and the
+   photo inside is offset back up so it stays aligned. The cut-out of the same photo covers the stage but is
+   masked to show only above the frame, so her head rises out of it. The whole stage tilts toward the pointer. */
+.hero-card { position: relative; justify-self: end; width: min(100%, 410px); perspective: 1200px; }
+.hero-card-stage { --lift: 0.16; position: relative; aspect-ratio: 4 / 5; transform-style: preserve-3d; }
+.hero-card-frame { position: absolute; inset: calc(var(--lift) * 100%) 0 0; margin: 0; overflow: hidden; border-radius: 24px; background: var(--sky); box-shadow: 0 50px 90px -40px #000, 0 0 0 1px #ffffff1f, 0 0 80px -20px #f08a3a59; }
+.hero-card-photo-box { position: absolute; inset-inline: 0; top: calc(var(--lift) * -100% / (1 - var(--lift))); height: calc(100% / (1 - var(--lift))); }
 .hero-card-photo { object-fit: cover; object-position: 56% 30%; }
+.hero-card-pop { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--lift) * 100% + 1%), transparent calc(var(--lift) * 100% + 6%)); mask-image: linear-gradient(to bottom, #000 calc(var(--lift) * 100% + 1%), transparent calc(var(--lift) * 100% + 6%)); }
+/* Floating proof around the portrait: glass chips and a looping stage clip; they drift by data-depth. */
+.hero-float { position: absolute; z-index: 2; }
+.hero-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; border: 1px solid #ffffff24; border-radius: 999px; background: #120e0bcc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--foreground); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 14px 30px -14px #000; animation: chip-float 6s ease-in-out infinite alternate; }
+.hero-chip svg { color: var(--accent); }
+.hero-chip-founder { top: 34%; left: -24%; }
+.hero-chip-mentor { top: 58%; right: -16%; animation-duration: 7.5s; animation-delay: -2s; }
+@keyframes chip-float { to { translate: 0 -10px; } }
+.hero-bubble { right: -12%; bottom: 4%; display: block; width: 128px; aspect-ratio: 1; overflow: hidden; border: 2px solid #ffffff2e; border-radius: 22px; background: #000; box-shadow: 0 24px 50px -18px #000, 0 0 40px -10px #f08a3a88; animation: chip-float 8s ease-in-out infinite alternate; animation-delay: -4s; transition: border-color 180ms var(--ease-out); }
+.hero-bubble video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.hero-bubble-label { position: absolute; left: 7px; right: 7px; bottom: 7px; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 6px; border-radius: 999px; background: #0e0b09c7; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--foreground); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.hero-bubble-label svg { color: var(--accent); fill: currentColor; }
+.hero-bubble:hover { border-color: var(--accent); }
+.hero-bubble:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+.hero-embers { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero-card-tag { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; max-width: calc(100% - 28px); padding: 9px 15px; border: 1px solid #ffffff1f; border-radius: 999px; background: #0e0b09b8; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--foreground); font-size: 13px; font-weight: 600; line-height: 1.3; }
 .hero-card-dot { width: 7px; height: 7px; border-radius: 50%; background: #7bd88f; box-shadow: 0 0 10px #7bd88f; }
-.hero-card-role { font-weight: 400; color: var(--text-secondary); }
 .hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px 26px; font-size: 13px; color: var(--text-secondary); }
 .hero-scroll { display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border: 1px solid #ffffff1f; border-radius: 999px; background: #0e0b09b8; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--foreground); }
 .hero-scroll svg { animation: nudge-down 1.8s var(--ease-expo) infinite; }
@@ -677,8 +698,6 @@ html.has-cursor .cursor { display: block; }
 /* Manifesto */
 .manifesto { padding-block: 120px 140px; }
 .manifesto-text { max-width: 24ch; font: 400 clamp(38px, 5.4vw, 84px)/1.1 var(--font-display); letter-spacing: -0.035em; }
-.manifesto-pill { position: relative; display: inline-block; width: 1.9em; height: 0.8em; margin-inline: 0.04em; vertical-align: -0.04em; overflow: hidden; border-radius: 999px; }
-.manifesto-pill img { object-fit: cover; }
 .manifesto-links { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 52px; }
 
 /* Career journey: pinned horizontal scroll on wide screens */
@@ -714,7 +733,7 @@ html.has-cursor .cursor { display: block; }
 .hint-touch { display: none; }
 /* Touch screens: a gently floating portrait (the career journey slides on scroll, as on desktop). */
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .hero-card-tilt { animation: card-float 7s ease-in-out infinite alternate; }
+  .hero-card-stage { animation: card-float 7s ease-in-out infinite alternate; }
 }
 @keyframes card-float { from { translate: 0 -6px; rotate: -1deg; } to { translate: 0 6px; rotate: 1deg; } }
 .journey-watch:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
@@ -843,7 +862,12 @@ html.has-cursor .cursor { display: block; }
   .hero-title { font-size: clamp(42px, 12vw, 58px); }
   .hero-lede { font-size: 17px; }
   .hero-card { justify-self: stretch; width: 100%; }
-  .hero-card-tilt { aspect-ratio: 4 / 4.4; }
+  .hero-card-stage { aspect-ratio: 4 / 4.4; } /* phones */
+  .hero-chip { padding: 7px 11px; font-size: 12px; }
+  .hero-chip-founder { top: 20%; left: 3%; }
+  .hero-chip-mentor { top: 56%; right: 3%; }
+  .hero-bubble { right: 4%; bottom: 12%; width: 96px; border-radius: 18px; }
+  .hero-bubble-label { font-size: 10px; padding: 5px 4px; }
   .hero-inner { padding-bottom: 20px; }
   .hero-foot { display: none; }
   .hero-proof { flex-direction: column; gap: 8px; margin-top: 26px; }
