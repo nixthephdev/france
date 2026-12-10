@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getImageProps } from "next/image";
 import { Play } from "lucide-react";
 
 type ReelPlayerProps = {
@@ -43,7 +44,8 @@ export function ReelPlayer({ title, src, poster, duration, descriptionId }: Reel
         width="720"
         height="1280"
         src={src}
-        poster={poster}
+        // Optimised poster (resized, modern format): the full-size JPEGs cost ~150 KB each at thumbnail size.
+        poster={getImageProps({ src: poster, alt: "", width: 320, height: 569 }).props.src}
         preload="none"
         playsInline
         controls={started}

@@ -15,22 +15,3 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 
 export const EASE_OUT = "expo.out";
-
-const INTRO_EVENT = "france:intro";
-
-/** Runs `callback` once the intro loader has finished (immediately if it already has). */
-export function whenIntroDone(callback: () => void) {
-  if (document.documentElement.dataset.intro === "done") {
-    callback();
-    return () => {};
-  }
-  const handler = () => callback();
-  window.addEventListener(INTRO_EVENT, handler, { once: true });
-  return () => window.removeEventListener(INTRO_EVENT, handler);
-}
-
-export function markIntroDone() {
-  if (document.documentElement.dataset.intro === "done") return;
-  document.documentElement.dataset.intro = "done";
-  window.dispatchEvent(new Event(INTRO_EVENT));
-}

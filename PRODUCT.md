@@ -48,7 +48,9 @@ The user then asked for marketing-led copy grounded in buyer psychology (10 Dece
 
 ## Open Decisions
 
-Display name: on 10 December 2026 the user said France prefers "Oh France" or "Mrs O" over plain "France". "Oh France" is her verified Facebook page name ("Misis O" is its alternate name, and her Instagram is misis_o.france). It is now the site's brand: the header and footer wordmark, the mobile menu, the loader, page titles and an amber "O" favicon. Body copy still calls her France, and her full name stays for credibility. Whether to use "Misis O" anywhere awaits France's confirmation. Final biography and article copy, publication cadence, project evidence and the production domain remain unconfirmed. The messaging strategy recommends making "Invite France to speak" the hero's primary action until France's real articles replace the sample previews. That is awaiting the user's decision.
+Display name: on 10 December 2026 the user said France prefers "Oh France" or "Mrs O" over plain "France". "Oh France" is her verified Facebook page name ("Misis O" is its alternate name, and her Instagram is misis_o.france). It is now the site's brand: the header and footer wordmark, the mobile menu, page titles and an amber "O" favicon. Body copy still calls her France, and her full name stays for credibility. Whether to use "Misis O" anywhere awaits France's confirmation. Final biography and article copy, publication cadence, project evidence and the production domain remain unconfirmed. The messaging strategy recommends making "Invite France to speak" the hero's primary action until France's real articles replace the sample previews. That is awaiting the user's decision.
+
+Performance pass (10 December 2026): the intro loader was removed, because it hid the site for 3.2 s on desktop and 6.9 s on a throttled phone. The hero's entrance moved to CSS and the video posters are now resized. Measured on a production build: desktop LCP went from 3.5 s to 2.0 s, throttled-phone LCP from 4.4 s to 3.4 s, CLS stays 0 and scrolling is smooth. The brand line now appears only in the footer.
 
 ### Decisions (Dec 2026 UI/UX upgrade)
 

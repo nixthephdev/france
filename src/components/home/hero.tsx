@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Briefcase, Play, Users } from "lucide-react";
 import francePortrait from "../../../public/images/france-portrait.jpg";
@@ -9,7 +9,10 @@ import francePortrait from "../../../public/images/france-portrait.jpg";
 import franceCutout from "../../../public/images/france-portrait-cutout.png";
 import { RoleCycle } from "@/components/role-cycle";
 import { EmberParticles } from "@/components/motion/ember-particles";
-import { gsap, MOTION_OK, SplitText, useGSAP, whenIntroDone } from "@/lib/gsap";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+
+// The bubble is 128px wide: serve the poster resized through next/image, not the full-size original.
+const bubblePoster = getImageProps({ src: "/images/france-tourism-poster.jpg", alt: "", width: 256, height: 455 }).props.src;
 
 export function HomeHero() {
   const rootRef = useRef<HTMLElement>(null);
@@ -23,25 +26,13 @@ export function HomeHero() {
         const { motion, fine, wide } = context.conditions as { motion: boolean; fine: boolean; wide: boolean };
         if (!motion) return;
 
-        // Intro: the glow swells, headline lines unmask, the portrait rises, chips and the reel bubble follow.
-        const title = SplitText.create(".hero-title", { type: "lines", mask: "lines" });
-        const intro = gsap.timeline({
-          paused: true,
-          defaults: { ease: "expo.out" },
-          onComplete: () => title.revert(),
-        });
-        intro
-          .from(".hero-glow", { scale: 0.55, autoAlpha: 0, duration: 2.4 })
-          .from(title.lines, { yPercent: 105, duration: 1.2, stagger: 0.1 }, 0.2)
-          .from(".hero-card-stage", { y: 90, rotation: 5, autoAlpha: 0, duration: 1.6 }, 0.3)
-          .from(".hero-fade", { y: 24, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.5)
-          .from(".hero-float", { scale: 0.6, autoAlpha: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.7)" }, 0.9);
-        // The stage loop only starts once the intro has played, so it never competes with the first paint.
+        // The entrance is pure CSS (globals.css, "Hero entrance") so it plays at first paint, before any script.
+        // The stage loop waits for the page's load event, so it never competes with the portrait (the LCP image).
         const loop = root.querySelector<HTMLVideoElement>(".hero-bubble video");
-        const stopWaiting = whenIntroDone(() => {
-          intro.play();
-          loop?.play().catch(() => {});
-        });
+        const playLoop = () => loop?.play().catch(() => {});
+        if (document.readyState === "complete") playLoop();
+        else window.addEventListener("load", playLoop, { once: true });
+        const stopWaiting = () => window.removeEventListener("load", playLoop);
 
         // Scroll away: on wide screens the panel tips back in 3D; on phones it sinks and shrinks (lighter on the GPU).
         const away = gsap.timeline({ scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
@@ -161,7 +152,7 @@ export function HomeHero() {
 
             {/* Real stage footage: a silent, caption-free loop from her tourism talk; opens the full reel. */}
             <a className="hero-bubble hero-float" href="#reels-tourism" data-depth="1.8" data-cursor="Watch">
-              <video src="/videos/france-hero-loop.mp4" poster="/images/france-tourism-poster.jpg" muted loop playsInline preload="none" aria-hidden="true" />
+              <video src="/videos/france-hero-loop.mp4" poster={bubblePoster} muted loop playsInline preload="none" aria-hidden="true" />
               <span className="hero-bubble-label"><Play size={12} aria-hidden="true" />Watch her speak</span>
             </a>
           </div>

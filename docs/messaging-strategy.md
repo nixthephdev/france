@@ -6,7 +6,7 @@ The thinking behind the site's words: who each section speaks to, what it needs 
 
 **Promise (hero):** "Growth that does good."
 **Who it's for and how (hero lede):** France helps founders, organisations and audiences grow in ways that are good for business, for people and for the planet.
-**Brand line (kept in the footer and the loader):** "Growing businesses, people and purpose."
+**Brand line (kept in the footer):** "Growing businesses, people and purpose."
 
 Why this holds up: France brings together health, business and sustainability, and every part of that is documented. She trained as a registered nurse, worked in healthcare sales at AstraZeneca and Pfizer, was twice named Nestlé Brand Messaging Champion, founded TeamViser Co., and is a TEDx speaker and United Nations Sustainability Honorary Advisor. Few people can claim all three, which is the differentiator.
 

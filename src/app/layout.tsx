@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
-import { Preloader } from "@/components/motion/preloader";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PointerEffects } from "@/components/motion/pointer-effects";
 import { CursorTrail } from "@/components/motion/cursor-trail";
@@ -33,7 +32,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={hanken.variable}>
       <body>
-        <Preloader />
         <SmoothScroll />
         <SiteHeader />
         {children}
