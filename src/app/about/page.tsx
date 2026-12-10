@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import francePortrait from "../../../public/images/france-portrait.jpg";
+import franceStudio from "../../../public/images/france-portrait-studio.jpg";
 import franceSummit from "../../../public/images/france-asean-summit.jpg";
 import franceTrack from "../../../public/images/france-running-track.jpg";
+import franceBw from "../../../public/images/france-portrait-bw.jpg";
+import franceOutdoors from "../../../public/images/france-outdoors.jpg";
 import { education, honors, linkedInUrl, profileRoles } from "@/lib/site-content";
 import { ProfessionalExperience } from "@/components/professional-experience";
 import { PageTransition } from "@/components/motion/page-transition";
@@ -26,8 +28,8 @@ export default function AboutPage() {
       <section className="about-section shell section-space" aria-labelledby="profile-title">
         <figure className="about-portrait-frame">
           <Image
-            src={francePortrait}
-            alt="Olga France Blas-Obias smiling in a light blue dress"
+            src={franceStudio}
+            alt="Olga France Blas-Obias smiling in a black top, wearing a clip-on microphone"
             fill
             sizes="(max-width: 720px) calc(100vw - 40px), 420px"
             preload
@@ -91,7 +93,7 @@ export default function AboutPage() {
         <div className="section-heading">
           <h2 id="moments-title">Beyond the biography.</h2>
         </div>
-        <p className="section-intro">A few moments from France’s event album and everyday life.</p>
+        <p className="section-intro">A few moments from France’s event album and everyday life. She also runs for causes: in 2021 she completed World Vision’s Global 6K for Water, covering 60.1 km.</p>
         <div className="moments-grid">
           <figure>
             <div className="moment-photo-frame"><Image src={franceSummit} alt="France facing the ASEAN Business & Investment Summit 2026 display" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
@@ -100,6 +102,14 @@ export default function AboutPage() {
           <figure>
             <div className="moment-photo-frame"><Image src={franceTrack} alt="France smiling on an outdoor running track" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
             <figcaption>A moment at the running track.</figcaption>
+          </figure>
+          <figure>
+            <div className="moment-photo-frame"><Image src={franceBw} alt="Black-and-white portrait of France smiling" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <figcaption>A portrait in black and white.</figcaption>
+          </figure>
+          <figure>
+            <div className="moment-photo-frame"><Image src={franceOutdoors} alt="France smiling outdoors in a blue and white patterned dress" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <figcaption>Outdoors, in the sun.</figcaption>
           </figure>
         </div>
       </section>

@@ -1,9 +1,9 @@
 import { reels } from "@/lib/reels";
 import { ReelPlayer } from "@/components/reel-player";
 
-/** `only` picks a subset by id (the homepage shows three); without it, every reel is shown. */
+/** `only` picks reels by id, in that order (the homepage shows four); without it, every reel is shown. */
 export function ReelGallery({ id = "reels", only }: { id?: string; only?: readonly string[] }) {
-  const shown = only ? reels.filter((reel) => only.includes(reel.id)) : reels;
+  const shown = only ? only.flatMap((wanted) => reels.filter((reel) => reel.id === wanted)) : reels;
   return (
     <section className="reel-section" aria-labelledby={`${id}-title`}>
       <div className="shell section-space">
@@ -11,7 +11,8 @@ export function ReelGallery({ id = "reels", only }: { id?: string; only?: readon
           <h2 id={`${id}-title`} data-split>See France <span className="tone-muted">on stage.</span></h2>
           <p data-reveal>Excerpts from her talks, panels and events. Press play, sound on.</p>
         </div>
-        <div className="reel-grid" data-reveal="stagger">
+        {/* data-reels (not data-count, which drives the number count-up) tells the layout how many reels there are. */}
+        <div className="reel-grid" data-reels={shown.length} data-reveal="stagger">
           {shown.map(reel => (
             <figure className="reel-figure" id={`${id}-${reel.id}`} key={reel.id}>
               <ReelPlayer {...reel} descriptionId={`${id}-${reel.id}-description`} />

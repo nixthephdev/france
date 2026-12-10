@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 // Face-first crops of supplied photos, sized for the inline pills (see docs/media.md).
 import pillMentor from "../../public/images/france-pill-mentor.jpg";
 import pillPlanet from "../../public/images/france-pill-planet.jpg";
+import franceAvatar from "../../public/images/france-avatar.jpg";
 import { HomeHero } from "@/components/home/hero";
 import { RoleMarquee } from "@/components/home/role-marquee";
 import { CareerJourney } from "@/components/home/career-journey";
@@ -110,8 +111,8 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* The three strongest stage clips for organisers; Speaking shows every reel. */}
-        <ReelGallery only={["tedx", "tourism", "panel"]} />
+        {/* Four stage clips for organisers, strongest first; Speaking shows every reel. */}
+        <ReelGallery only={["tedx", "tourism", "learn2lead", "panel"]} />
         <PillarStack />
 
         <section className="journal shell" id="journal" aria-labelledby="insights-title">
@@ -140,11 +141,15 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className="invite" aria-labelledby="invite-title" data-trail>
+        <section className="invite" aria-labelledby="invite-title">
           <div className="shell invite-inner">
             <p className="eyebrow" data-reveal>Speaking · Mentorship · Collaboration</p>
             <h2 id="invite-title" className="invite-title" data-split="chars">Let’s talk.</h2>
             <p className="invite-lede" data-reveal>Tell France what you’re planning. One email is all it takes to begin.</p>
+            <div className="contact-person invite-person" data-reveal>
+              <span className="contact-avatar"><Image src={franceAvatar} alt="" fill sizes="64px" /></span>
+              <span><strong translate="no">Olga France Blas-Obias</strong><span>Speaker, advisor and mentor</span></span>
+            </div>
             <div className="invite-actions">
               <Link className="invite-button" href="/contact" data-magnetic="0.4" data-cursor="Say hello">
                 <span>Say hello</span>

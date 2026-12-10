@@ -177,6 +177,15 @@ section[id] { scroll-margin-top: 28px; }
 /* Up to three per row; a shorter last row stays centred (Speaking shows five). */
 .reel-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1000px; margin-inline: auto; }
 .reel-figure { flex: 0 1 calc((100% - 80px) / 3); min-width: 0; }
+/* Four reels (the homepage): one row on desktop, two by two on tablets; phones keep one column. */
+@media (min-width: 1101px) {
+  .reel-grid[data-reels="4"] { max-width: 1240px; }
+  .reel-grid[data-reels="4"] .reel-figure { flex-basis: calc((100% - 120px) / 4); }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .reel-grid[data-reels="4"] { max-width: 720px; }
+  .reel-grid[data-reels="4"] .reel-figure { flex-basis: calc((100% - 40px) / 2); }
+}
 .reel-player { --controls-space: 72px; position: relative; aspect-ratio: 9 / 16; box-sizing: content-box; padding-bottom: var(--controls-space); background: #000; border-radius: 12px; overflow: hidden; }
 .reel-player:focus-within { outline: 2px solid var(--white); outline-offset: 5px; }
 /* Leave a native-control rail below the picture so controls do not cover the original captions. */
@@ -215,7 +224,14 @@ section[id] { scroll-margin-top: 28px; }
 .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 100px; border-top: 1px solid var(--line); }
 .about-introduction h2 { margin-bottom: 35px; }
 .about-portrait-frame { position: relative; width: min(100%, 420px); aspect-ratio: 1 / 1.05; overflow: hidden; border-radius: 12px; }
-.portrait-photo { object-fit: cover; object-position: 58% 35%; }
+.portrait-photo { object-fit: cover; object-position: 54% 30%; }
+/* Her face and name beside a call to action (Contact panel, closing invitation). */
+.contact-person { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.contact-avatar { position: relative; flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px #f08a3a99; }
+.contact-avatar img { object-fit: cover; }
+.contact-person strong { display: block; font-size: 16px; font-weight: 600; color: var(--foreground); }
+.contact-person strong + span { display: block; font-size: 14px; color: var(--text-secondary); }
+.invite-person { margin: 30px 0 0; }
 .about-name { font-size: 19px; font-weight: 600; margin-bottom: 24px; }
 .about-quote { margin: 26px 0 8px; padding-left: 20px; border-left: 2px solid var(--accent); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.45; letter-spacing: -0.015em; color: var(--foreground); }
 .speaking-copy .featured-talk .featured-talk-summary { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--text-secondary); }
@@ -229,7 +245,7 @@ section[id] { scroll-margin-top: 28px; }
 .speaking-section { margin-inline: 16px; background: var(--blue-wash); border-radius: 16px; }
 .speaking-inner { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); align-items: center; gap: clamp(45px, 7vw, 110px); }
 .event-photo-frame { position: relative; aspect-ratio: 1 / 1.08; overflow: hidden; border-radius: 10px; }
-.event-photo { object-fit: cover; object-position: 50% 45%; }
+.event-photo { object-fit: cover; object-position: 62% 60%; }
 .event-figure figcaption { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
 .speaking-copy p { margin-top: 25px; max-width: 60ch; font-size: 19px; line-height: 1.7; color: var(--text-secondary); }
 .featured-talk { margin-top: 28px; padding: 4px 0 4px 22px; border-left: 2px solid var(--accent-ink); }
@@ -684,7 +700,24 @@ html.has-cursor .cursor { display: block; }
 .journey-dates { display: flex; gap: 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .journey-dates span { opacity: 0.5; }
 .journey-chapter h3 { margin-top: 20px; font-size: clamp(36px, 3.3vw, 54px); line-height: 1.04; }
-.journey-chapter-copy > p:last-child { max-width: 32ch; margin-top: 18px; font-size: 17px; opacity: 0.82; }
+.journey-text { max-width: 32ch; margin-top: 18px; font-size: 17px; opacity: 0.82; }
+/* Chapters with no photo from that time carry her own words or a result instead. */
+.journey-quote { margin: 36px 0 0; }
+.journey-quote p { max-width: 15ch; font-size: clamp(26px, 2.3vw, 36px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
+.journey-quote cite { display: block; margin-top: 16px; font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
+.journey-stat { display: grid; gap: 8px; margin-top: 36px; }
+.journey-stat strong { font: 500 clamp(72px, 7vw, 120px)/0.9 var(--font-display); letter-spacing: -0.055em; }
+.journey-stat span { max-width: 26ch; font-size: 16px; }
+.journey-stat .journey-stat-note { margin-top: 6px; font-size: 14px; font-weight: 600; opacity: 0.72; }
+.journey-watch { position: absolute; z-index: 1; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px -12px #000; transition: background-color 180ms var(--ease-out); }
+.journey-watch:hover { background: var(--accent-hover); }
+.hint-touch { display: none; }
+/* Touch screens: a gently floating portrait (the career journey slides on scroll, as on desktop). */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero-card-tilt { animation: card-float 7s ease-in-out infinite alternate; }
+}
+@keyframes card-float { from { translate: 0 -6px; rotate: -1deg; } to { translate: 0 6px; rotate: 1deg; } }
+.journey-watch:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
 .journey-figure { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; }
 .journey-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 16px; }
 .journey-photo img { object-fit: cover; }
@@ -778,13 +811,26 @@ html.has-cursor .cursor { display: block; }
   .door { min-height: 300px; }
   .proof-stats { grid-template-columns: 1fr 1fr; }
   .journey-pin { display: block; height: auto; min-height: 0; padding-block: 72px; overflow: visible; }
-  .journey-track { flex-direction: column; gap: 18px; width: auto; height: auto; padding-inline: var(--gutter); }
-  .journey-intro, .journey-chapter, .journey-chapter.has-photo, .journey-outro { width: 100%; }
-  .journey-intro { padding: 0 0 20px; }
-  .journey-chapter { min-height: 340px; padding: 32px 28px; }
-  .journey-chapter.has-photo { grid-template-columns: 1fr; gap: 24px; }
+  /* Phones and tablets with reduced motion: a swipeable row that snaps card by card.
+     With motion allowed, the section pins (data-pinned) and scrolling slides it, as on desktop (rules below). */
+  .journey-track { flex-direction: row; align-items: stretch; gap: 14px; width: auto; height: auto; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; }
+  .journey-track::-webkit-scrollbar { display: none; }
+  .journey-panel { scroll-snap-align: start; }
+  .journey-intro, .journey-chapter, .journey-chapter.has-photo, .journey-outro { width: min(84vw, 420px); }
+  .journey-intro { padding: 8px 8px 0 0; }
+  .journey-chapter { min-height: 0; padding: 30px 26px; }
+  .journey-chapter.has-photo { grid-template-columns: 1fr; gap: 22px; }
   .journey-photo { flex: none; aspect-ratio: 4 / 3; }
-  .journey-outro { padding: 28px 0 0; }
+  .journey-outro { padding: 0 8px; }
+  .hint-wide { display: none; }
+  .hint-touch { display: inline; }
+  .journey[data-pinned] .journey-pin { display: flex; flex-direction: column; justify-content: center; height: 100svh; min-height: 560px; padding-block: 0; overflow: hidden; }
+  .journey[data-pinned] .journey-track { width: max-content; height: min(74svh, 600px); overflow: visible; scroll-snap-type: none; }
+  .journey[data-pinned] .journey-chapter.has-photo { display: flex; flex-direction: column; gap: 18px; }
+  .journey[data-pinned] .journey-figure { flex: 1; min-height: 0; }
+  .journey[data-pinned] .journey-photo { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .journey[data-pinned] .hint-wide { display: inline; }
+  .journey[data-pinned] .hint-touch { display: none; }
   .stack-heading { grid-template-columns: 1fr; }
   .stack-heading > p:last-child { justify-self: start; }
   .stack-card-inner { grid-template-columns: 1fr; gap: 24px; min-height: 0; padding: 36px 32px; }

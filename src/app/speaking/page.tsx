@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import franceEvent from "../../../public/images/france-asean-event.jpg";
+// A frame from her tourism talk: real stage proof for organisers.
+import franceStage from "../../../public/images/france-stage-tourism.jpg";
 import { BookingForm } from "@/components/booking-form";
 import { contactEmail, profileRoles } from "@/lib/site-content";
 import { ReelGallery } from "@/components/reel-gallery";
@@ -34,8 +35,8 @@ export default function SpeakingPage() {
           <figure className="event-figure">
             <div className="event-photo-frame">
               <Image
-                src={franceEvent}
-                alt="France standing in front of national flags at an ASEAN event"
+                src={franceStage}
+                alt="France on stage beside a lectern, speaking into a microphone and gesturing"
                 fill
                 sizes="(max-width: 720px) calc(100vw - 56px), 420px"
                 preload
@@ -43,7 +44,7 @@ export default function SpeakingPage() {
                 className="event-photo"
               />
             </div>
-            <figcaption>France at an ASEAN event.</figcaption>
+            <figcaption>On stage during her talk on responsible travel.</figcaption>
           </figure>
           <div className="speaking-copy">
             <h2 id="speaking-topics-title">What France brings <span className="tone-muted">to your stage.</span></h2>

@@ -3,9 +3,10 @@
 import { useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import franceNegosyo from "../../../public/images/france-go-negosyo.jpg";
-import franceAsean from "../../../public/images/france-asean-event.jpg";
+import franceNestle from "../../../public/images/france-nestle-office.jpg";
+import franceTedx from "../../../public/images/france-tedx-poster.jpg";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 type Chapter = {
@@ -14,7 +15,9 @@ type Chapter = {
   title: string;
   text: string;
   tone: "canvas" | "sky" | "gold" | "ink";
-  photo?: { src: StaticImageData; alt: string; caption: string; position?: string };
+  // A photo only where one truly comes from that chapter; earlier chapters use her words or results instead.
+  photo?: { src: StaticImageData; alt: string; caption: string; position?: string; watch?: string };
+  feature?: { kind: "quote"; text: string; cite: string } | { kind: "stat"; value: string; label: string; note: string };
 };
 
 // Dates and roles from the supplied LinkedIn Experience, Education and Honours screenshots.
@@ -25,13 +28,15 @@ const chapters: Chapter[] = [
     title: "Registered nurse",
     text: "France began in healthcare, earning her degree in Registered Nursing at Universidad de Santa Isabel.",
     tone: "canvas",
+    feature: { kind: "quote", text: "I once dreamed of healing through medicine.", cite: "France, in her own words" },
   },
   {
     year: "2012",
     dates: "2012 – 2017",
     title: "Healthcare sales",
-    text: "Sales and key accounts at AstraZeneca, then Pfizer, where she grew territory sales by 231% and was named Asia Pacific Brand Messaging Champion in 2017.",
+    text: "Sales and key accounts at AstraZeneca, then Pfizer, across primary care, hospital and national accounts.",
     tone: "sky",
+    feature: { kind: "stat", value: "231%", label: "territory sales growth in a year at Pfizer", note: "Asia Pacific Brand Messaging Champion, 2017" },
   },
   {
     year: "2018",
@@ -39,6 +44,7 @@ const chapters: Chapter[] = [
     title: "Nutrition at Nestlé",
     text: "Regional Account Lead, opening new accounts across Bicol, named Brand Messaging Champion in 2022 and 2023, and hosting company events for more than 1,000 people.",
     tone: "gold",
+    photo: { src: franceNestle, alt: "France smiling beside a reception desk carved with the Nestlé logo, wearing a Nestlé lanyard", caption: "At Nestlé’s office.", position: "88% 30%" },
   },
   {
     year: "2024",
@@ -54,7 +60,7 @@ const chapters: Chapter[] = [
     title: "Global goals",
     text: "United Nations Sustainability Honorary Advisor and TEDx speaker, focused on health, responsible consumption and climate action.",
     tone: "ink",
-    photo: { src: franceAsean, alt: "France smiling in front of ASEAN member flags beside a conference stage", caption: "At the ASEAN Business & Investment Summit 2026.", position: "50% 30%" },
+    photo: { src: franceTedx, alt: "France speaking on the TEDxRizalStreetYouth stage", caption: "On the TEDxRizalStreetYouth stage, 2025.", position: "50% 45%", watch: "#reels-tedx" },
   },
 ];
 
@@ -67,7 +73,8 @@ export function CareerJourney() {
       const root = rootRef.current!;
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+      // Every screen size: scrolling the page slides the chapters sideways (phones too, at the user's request).
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const track = root.querySelector<HTMLElement>(".journey-track")!;
         const distance = () => track.scrollWidth - window.innerWidth;
         root.dataset.pinned = "true";
@@ -135,7 +142,7 @@ export function CareerJourney() {
             <p className="journey-intro-text">
               Five chapters, one thread: care for people, carried from healthcare into business and sustainability.
             </p>
-            <span className="journey-hint" aria-hidden="true">Keep scrolling<ArrowRight size={18} /></span>
+            <span className="journey-hint" aria-hidden="true"><span className="hint-wide">Keep scrolling</span><span className="hint-touch">Swipe</span><ArrowRight size={18} /></span>
           </div>
 
           {chapters.map((chapter, index) => (
@@ -150,7 +157,20 @@ export function CareerJourney() {
                   {chapter.dates}
                 </p>
                 <h3>{chapter.title}</h3>
-                <p>{chapter.text}</p>
+                <p className="journey-text">{chapter.text}</p>
+                {chapter.feature?.kind === "quote" && (
+                  <blockquote className="journey-quote">
+                    <p>“{chapter.feature.text}”</p>
+                    <cite>{chapter.feature.cite}</cite>
+                  </blockquote>
+                )}
+                {chapter.feature?.kind === "stat" && (
+                  <p className="journey-stat">
+                    <strong>{chapter.feature.value}</strong>
+                    <span>{chapter.feature.label}</span>
+                    <span className="journey-stat-note">{chapter.feature.note}</span>
+                  </p>
+                )}
               </div>
               {chapter.photo && (
                 <figure className="journey-figure">
@@ -162,6 +182,11 @@ export function CareerJourney() {
                       sizes="(max-width: 900px) 90vw, 30vw"
                       style={{ objectPosition: chapter.photo.position }}
                     />
+                    {chapter.photo.watch && (
+                      <a className="journey-watch" href={chapter.photo.watch} data-cursor="Watch">
+                        <Play size={16} aria-hidden="true" />Watch the talk
+                      </a>
+                    )}
                   </div>
                   <figcaption>{chapter.photo.caption}</figcaption>
                 </figure>

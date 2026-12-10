@@ -14,6 +14,12 @@ The user supplied five downloaded photographs and six Facebook reels for the web
 | public/images/france-panel-poster.jpg | 720 × 1280 | Exact frame at 30 seconds of the panel web reel |
 | public/images/france-green-earth-poster.jpg | 720 × 1280 | Exact frame at 14 seconds of the Green Earth web reel |
 | public/images/france-pill-mentor.jpg | 576 × 240 | Homepage manifesto pill beside "mentors". Straight pixel crop (x 0, y 1100) of france-go-negosyo.jpg, no retouching |
+| public/images/france-portrait-studio.jpg | 1948 × 1948 | About portrait. Unedited copy of a Facebook profile picture (193614245_4570851359596275_908097271496434142_n.jpg) |
+| public/images/france-portrait-bw.jpg | 1344 × 1344 | About album. Unedited copy of a Facebook profile picture (556801972_25479722728282500_2926478797825055666_n.jpg) |
+| public/images/france-outdoors.jpg | 720 × 960 | About album. Unedited copy of a Facebook photo (4867217109959697-65ff929a-f4f7-40dc-ae21-2c550e84c670.jpg) |
+| public/images/france-avatar.jpg | 600 × 600 | Contact and closing-invitation avatar. Straight face crop (x 545, y 250, 1000 × 1000, resized) of profile picture 493974547_24177841675137285_6701928548470535478_n.jpg |
+| public/images/france-nestle-office.jpg | 960 × 960 | Homepage career journey, Nestlé chapter. Unedited copy of a Facebook photo (5644716112209789-0524c2da-d506-4a40-b231-8c418850748b.jpg). The Nestlé logo on the desk and her Nestlé lanyard place it at Nestlé's office; the caption claims only that |
+| public/images/france-stage-tourism.jpg | 1080 × 1920 | Speaking photo. Exact frame at 49 s of the tourism reel source, rendered by Chrome |
 | public/images/france-pill-planet.jpg | 312 × 130 | Homepage manifesto pill beside "the planet". Straight pixel crop (x 144, y 588) of france-green-earth-poster.jpg, no retouching |
 
 Next.js Image generates responsive sources. The hero cutout is preloaded and reserves its display area; supporting photography loads lazily. The original source JPEGs remain unchanged. The PNG is a generated derivative, not a claim of pixel-identical extraction: it removes the interior background for a transparent silhouette while preserving the supplied identity, dress and existing crop. No body extension was requested. Its alpha channel was checked, its embedded prompt retained, and the rendered result inspected on the warm studio canvas.

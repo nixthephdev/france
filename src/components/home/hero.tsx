@@ -34,12 +34,16 @@ export function HomeHero() {
           .from(".hero-fade", { y: 24, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.5);
         const stopWaiting = whenIntroDone(() => intro.play());
 
-        // Scroll away: the whole panel tips back in 3D and shrinks as the next section arrives.
+        // Scroll away: on wide screens the panel tips back in 3D; on phones it sinks and shrinks (lighter on the GPU).
+        const away = gsap.timeline({ scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
         if (wide) {
-          gsap
-            .timeline({ scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } })
+          away
             .to(".hero-panel", { rotationX: 18, rotation: -3, scale: 0.82, yPercent: 6, transformPerspective: 1600, transformOrigin: "50% 0%", ease: "none" }, 0)
             .to(".hero-inner", { autoAlpha: 0.15, ease: "none" }, 0);
+        } else {
+          away
+            .to(".hero-panel", { scale: 0.9, yPercent: 8, transformOrigin: "50% 100%", ease: "none" }, 0)
+            .to(".hero-card", { yPercent: -10, ease: "none" }, 0);
         }
 
         if (!fine) return () => stopWaiting();
@@ -66,7 +70,7 @@ export function HomeHero() {
   );
 
   return (
-    <section ref={rootRef} className="hero" aria-labelledby="hero-title" data-trail>
+    <section ref={rootRef} className="hero" aria-labelledby="hero-title">
       <div className="hero-panel">
         <div className="hero-glow" aria-hidden="true" />
 

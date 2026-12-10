@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import franceAvatar from "../../../public/images/france-avatar.jpg";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { contactEmail, linkedInUrl } from "@/lib/site-content";
 import { PageTransition } from "@/components/motion/page-transition";
@@ -20,6 +22,11 @@ export default function ContactPage() {
 
       <section className="contact-section shell" aria-labelledby="contact-title">
         <div>
+          {/* A face beside the call to action: people answer people. */}
+          <div className="contact-person">
+            <span className="contact-avatar"><Image src={franceAvatar} alt="" fill sizes="64px" /></span>
+            <span><strong translate="no">Olga France Blas-Obias</strong><span>Speaker, advisor and mentor</span></span>
+          </div>
           <h2 id="contact-title">Connect directly.</h2>
           <p>Email France or reach out on LinkedIn. Say what you’re planning and when, and the conversation can start from there.</p>
           <p className="contact-email-note">The email button opens your email app.</p>

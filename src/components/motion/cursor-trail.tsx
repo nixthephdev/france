@@ -6,8 +6,10 @@ type Point = { x: number; y: number; t: number };
 
 /** How long each point stays on the ribbon: the trail's length, measured in time. */
 const LIFE = 680;
-/** Only the ember panels (hero, closing invitation) carry the trail, never reading content. */
-const AREA = "[data-trail]";
+/** How long a tap spark lasts on touch screens. */
+const BURST = 650;
+/** Videos and form fields keep a clean pointer: no trail over them. */
+const QUIET = "video, input, textarea, select, [data-no-trail]";
 
 /** Ember ramp along the ribbon: orange tail (life 0) → amber → white-hot gold head (life 1). */
 function ember(life: number) {
@@ -23,19 +25,20 @@ function ember(life: number) {
 }
 
 /**
- * A shining ember ribbon that follows the mouse across [data-trail] areas. A wide soft halo and a thin
- * bright core are drawn with additive blending, so overlaps glow. Draws only while a trail exists.
- * Mouse pointers with motion allowed only.
+ * A shining ember ribbon that follows the pointer across the whole site (mouse, or a finger dragging on a
+ * touch screen), plus an ember spark wherever a touch screen is tapped. A soft additive halo and a thin
+ * bright core make it glow. Draws only while something is visible; off when reduced motion is requested.
  */
 export function CursorTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
 
     const canvas = canvasRef.current!;
     const context = canvas.getContext("2d")!;
     const points: Point[] = [];
+    const bursts: Point[] = [];
     let frame = 0;
     let scale = 1;
 
@@ -47,13 +50,43 @@ export function CursorTrail() {
 
     const draw = (now: number) => {
       while (points.length && now - points[0].t > LIFE) points.shift();
+      while (bursts.length && now - bursts[0].t > BURST) bursts.shift();
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
-      if (points.length < 2) {
+      if (points.length < 2 && !bursts.length) {
         frame = 0;
         return;
       }
       context.setTransform(scale, 0, 0, scale, 0, 0);
+      drawBursts(now);
+      if (points.length >= 2) drawTrail(now);
+      frame = requestAnimationFrame(draw);
+    };
+
+    // Touch screens: a spark blooms and fades where the finger lands.
+    const drawBursts = (now: number) => {
+      context.globalCompositeOperation = "lighter";
+      for (const burst of bursts) {
+        const progress = (now - burst.t) / BURST;
+        const fade = 1 - progress;
+        const radius = 10 + progress * 48;
+        const glow = context.createRadialGradient(burst.x, burst.y, 0, burst.x, burst.y, radius);
+        glow.addColorStop(0, `rgba(255,246,228,${0.6 * fade})`);
+        glow.addColorStop(0.45, `rgba(242,176,94,${0.32 * fade})`);
+        glow.addColorStop(1, "rgba(240,138,58,0)");
+        context.fillStyle = glow;
+        context.beginPath();
+        context.arc(burst.x, burst.y, radius, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = `rgba(242,176,94,${0.85 * fade})`;
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.arc(burst.x, burst.y, radius * 0.8, 0, Math.PI * 2);
+        context.stroke();
+      }
+    };
+
+    const drawTrail = (now: number) => {
       context.lineCap = "round";
       context.lineJoin = "round";
       const head = points[points.length - 1];
@@ -102,24 +135,33 @@ export function CursorTrail() {
       context.beginPath();
       context.arc(head.x, head.y, 22, 0, Math.PI * 2);
       context.fill();
-
-      frame = requestAnimationFrame(draw);
     };
 
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      if (!(event.target as Element | null)?.closest?.(AREA)) return;
-      points.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+    const start = () => {
       if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const quiet = (event: PointerEvent) => Boolean((event.target as Element | null)?.closest?.(QUIET));
+
+    const onMove = (event: PointerEvent) => {
+      if (quiet(event)) return;
+      points.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+      start();
+    };
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" || quiet(event)) return;
+      bursts.push({ x: event.clientX, y: event.clientY, t: performance.now() });
+      start();
     };
 
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
     };
   }, []);
 

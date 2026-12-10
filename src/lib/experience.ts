@@ -39,7 +39,7 @@ export const experience: ExperienceOrganisation[] = [
       endDate: null,
       employmentType: "Full-time",
       description: [
-        "Supports cross-sector collaboration on initiatives aligned with the Sustainable Development Goals (SDGs), sustainable business practices and inclusive growth in the Philippines.",
+        "Member of the UN SDG Stakeholders’ Chamber under the Development Budget Coordination Committee–Subcommittee on SDGs (DBCC-SC SDG), supporting cross-sector collaboration on the Sustainable Development Goals, sustainable business practices and inclusive growth in the Philippines.",
         "Engages with government, business, civil society and other stakeholders to support implementation of the SDGs and sustainable development.",
       ],
     }],
