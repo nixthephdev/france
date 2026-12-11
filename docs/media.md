@@ -49,6 +49,17 @@ On-screen captions are part of the supplied clips, not separately switchable tex
 
 The remaining 29-second event montage, 59-second farm/cooking reel and 55-second food-event reel are not shipped. These can be considered when specific project/context copy is supplied.
 
+## AI-made film (homepage scroll section)
+
+The homepage film (`src/components/home/farm-film.tsx`) uses AI-generated scenery only. It shows no people, and France must never be AI-generated: her photos and reels stay real. Status, 11 December 2026: the code is built and was tested with a synthetic stand-in. The real clip still has to be generated on the user's Higgsfield free trial, which works only through the Higgsfield MCP connector and not the CLI. Its source filename belongs here once it exists.
+
+- **Generation:** Higgsfield Seedance 2.5, text-to-video, 16:9, 5 s, 1080p, no audio. The source MP4 is kept in the user's Downloads and is not committed.
+- **Frames:** `node scripts/extract-film-frames.mjs <clip.mp4>` has headless Chrome decode the clip, seek to 90 evenly spaced times and save `public/film/desktop/NNN.webp` (1600 × 900), `public/film/phone/NNN.webp` (540 × 960 centre crop) and `public/film/still.jpg` (the last frame, full size, for reduced motion). The script and the component share the frame count (FRAMES).
+
+```text
+Begins in near-total warm-black darkness with a few glowing embers drifting. Slow, continuous dolly forward through the embers; they part to reveal a sunlit farm-to-table scene at golden hour: a long wooden table with fresh vegetables, green fields behind. Centered composition. One unbroken camera move, no cuts, no people, no text or logos. Warm amber and gold light, shallow depth of field, cinematic.
+```
+
 ## Cutout provenance
 
 Source: public/images/france-portrait.jpg. Method: built-in image_gen edit with transparent_background true. Final project asset: public/images/france-portrait-cutout.png. The original generated output is retained in Codex's generated-images directory. The exact prompt is also embedded in the PNG metadata and reproduced below.

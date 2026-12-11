@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import franceAvatar from "../../public/images/france-avatar.jpg";
 import { HomeHero } from "@/components/home/hero";
+import { FarmFilm } from "@/components/home/farm-film";
 import { RoleMarquee } from "@/components/home/role-marquee";
 import { CareerJourney } from "@/components/home/career-journey";
 import { PillarStack } from "@/components/home/pillar-stack";
@@ -50,6 +51,8 @@ export default function Home() {
     <PageTransition>
       <main id="main-content" className="home">
         <HomeHero />
+        {/* The hero's embers carry on into the film, then the tapes and the manifesto. */}
+        <FarmFilm />
         <RoleMarquee />
 
         <section className="manifesto shell" aria-label="About France">
