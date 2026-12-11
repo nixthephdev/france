@@ -11,7 +11,6 @@ import { gsap, MOTION_OK, ScrollTrigger, SplitText, useGSAP, EASE_OUT } from "@/
  *   data-scrub-words      words brighten as the block scrolls through the viewport
  *   data-parallax="12"    drifts by ±n% while in view (wrap images in an overflow-hidden frame)
  *   data-clip             image frame wipes open from the bottom
- *   data-count            a whole number counts up from zero when it enters view
  */
 export function ScrollEffects() {
   useGSAP(
@@ -76,16 +75,6 @@ export function ScrollEffects() {
           const timeline = gsap.timeline({ scrollTrigger: { trigger: element, start: "top 85%", once: true } });
           timeline.from(element, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" });
           if (media) timeline.from(media, { scale: 1.35, duration: 1.8, ease: EASE_OUT }, 0);
-        });
-
-        all("[data-count]").forEach((element) => {
-          gsap.from(element, {
-            textContent: 0,
-            snap: { textContent: 1 },
-            duration: 1.8,
-            ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 90%", once: true },
-          });
         });
       });
 

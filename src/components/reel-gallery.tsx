@@ -11,7 +11,7 @@ export function ReelGallery({ id = "reels", only }: { id?: string; only?: readon
           <h2 id={`${id}-title`} data-split>See France <span className="tone-muted">on stage.</span></h2>
           <p data-reveal>Excerpts from her talks, panels and events. Press play, sound on.</p>
         </div>
-        {/* data-reels (not data-count, which drives the number count-up) tells the layout how many reels there are. */}
+        {/* data-reels tells the layout how many reels there are. */}
         <div className="reel-grid" data-reels={shown.length} data-reveal="stagger">
           {shown.map(reel => (
             <figure className="reel-figure" id={`${id}-${reel.id}`} key={reel.id}>

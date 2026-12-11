@@ -659,11 +659,6 @@ html.has-cursor .cursor { display: block; }
 .hero-proof li { display: inline-flex; align-items: center; gap: 8px; }
 .hero-proof li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-/* Facts as numbers: specific figures read as more credible than adjectives. */
-.proof-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 72px 0 0; padding: 0; list-style: none; }
-.proof-stats li { display: grid; align-content: start; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); }
-.proof-stats strong { font: 500 clamp(52px, 5.4vw, 84px)/0.9 var(--font-display); letter-spacing: -0.05em; color: var(--foreground); font-variant-numeric: tabular-nums; }
-.proof-stats span:not([data-count]) { max-width: 26ch; font-size: 15px; color: var(--text-secondary); }
 
 /* Self-selection: one door per visitor type; the featured door stands apart. */
 .doors { padding-block: 40px 130px; }
@@ -829,7 +824,6 @@ html.has-cursor .cursor { display: block; }
 @media (max-width: 900px) {
   .door-grid { grid-template-columns: 1fr; }
   .door { min-height: 300px; }
-  .proof-stats { grid-template-columns: 1fr 1fr; }
   .journey-pin { display: block; height: auto; min-height: 0; padding-block: 72px; overflow: visible; }
   /* Phones and tablets with reduced motion: a swipeable row that snaps card by card.
      With motion allowed, the section pins (data-pinned) and scrolling slides it, as on desktop (rules below). */
@@ -872,7 +866,6 @@ html.has-cursor .cursor { display: block; }
   .hero-inner { padding-bottom: 20px; }
   .hero-foot { display: none; }
   .hero-proof { flex-direction: column; gap: 8px; margin-top: 26px; }
-  .proof-stats { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 48px; }
   .doors { padding-block: 24px 80px; }
   .doors-heading { flex-direction: column; align-items: start; margin-bottom: 32px; }
   .door { min-height: 0; padding: 28px 24px; }

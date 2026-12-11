@@ -8,15 +8,6 @@ import { PillarStack } from "@/components/home/pillar-stack";
 import { PageTransition } from "@/components/motion/page-transition";
 import { ReelGallery } from "@/components/reel-gallery";
 import { articles, contactEmail } from "@/lib/site-content";
-import { experience } from "@/lib/experience";
-
-// Facts only: roles and organisations are counted from the supplied LinkedIn data, so they stay in step.
-const stats = [
-  { value: experience.flatMap((organisation) => organisation.roles).length, label: "roles across healthcare, business and sustainability" },
-  { value: experience.length, label: "organisations, from Pfizer and Nestlé to the United Nations" },
-  { value: 3, label: "Global Goals she champions: health, consumption, climate" },
-  { value: 3, suffix: "×", label: "Brand Messaging Champion: Pfizer Asia Pacific, then Nestlé twice" },
-];
 
 // One door per visitor type, so each finds their next step without reading everything.
 const doors = [
@@ -55,17 +46,6 @@ export default function Home() {
             France began as a registered nurse. Today she founds, mentors and advises, helping businesses grow in ways
             that are good for people and the planet.
           </p>
-          <ul className="proof-stats" data-reveal="stagger" aria-label="France at a glance">
-            {stats.map((stat) => (
-              <li key={stat.label}>
-                <strong>
-                  <span data-count>{stat.value}</span>
-                  {stat.suffix}
-                </strong>
-                <span>{stat.label}</span>
-              </li>
-            ))}
-          </ul>
           <div className="manifesto-links" data-reveal="stagger">
             <Link className="text-link" href="/about">Meet France<ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link className="text-link" href="/speaking">Speaking & mentorship<ArrowUpRight size={18} aria-hidden="true" /></Link>
