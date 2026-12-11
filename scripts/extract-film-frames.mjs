@@ -1,8 +1,9 @@
 // Turns the film clip into the homepage's scroll-scrubbed frames (src/components/home/farm-film.tsx) with
 // headless Chrome, no ffmpeg: Chrome decodes the clip, seeks frame by frame and posts each canvas back here.
 //   node scripts/extract-film-frames.mjs <clip.mp4>
-// Writes public/film/desktop/NNN.webp (1600×900), public/film/phone/NNN.webp (540×960, a centred crop: phones
+// Writes public/film/desktop/NNN.webp (1280×720), public/film/phone/NNN.webp (405×720, a centred crop: phones
 // only ever show the middle of a 16:9 frame) and public/film/still.jpg (the last frame, for reduced motion).
+// Sizes match a 720p clip, so no frame is upscaled; a 1080p clip is simply scaled down to them.
 import { spawn } from "node:child_process";
 import { createReadStream, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -11,7 +12,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const FRAMES = 90; // keep in step with FRAMES in farm-film.tsx
-const SETS = { desktop: [1600, 900], phone: [540, 960] };
+const SETS = { desktop: [1280, 720], phone: [405, 720] };
 const QUALITY = 0.72;
 const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const OUT = fileURLToPath(new URL("../public/film", import.meta.url));

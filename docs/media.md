@@ -51,10 +51,15 @@ The remaining 29-second event montage, 59-second farm/cooking reel and 55-second
 
 ## AI-made film (homepage scroll section)
 
-The homepage film (`src/components/home/farm-film.tsx`) uses AI-generated scenery only. It shows no people, and France must never be AI-generated: her photos and reels stay real. Status, 11 December 2026: the code is built and was tested with a synthetic stand-in. The real clip still has to be generated on the user's Higgsfield free trial, which works only through the Higgsfield MCP connector and not the CLI. Its source filename belongs here once it exists.
+The homepage film (`src/components/home/farm-film.tsx`) uses AI-generated scenery only. It shows no people, and France must never be AI-generated: her photos and reels stay real.
 
-- **Generation:** Higgsfield Seedance 2.5, text-to-video, 16:9, 5 s, 1080p, no audio. The source MP4 is kept in the user's Downloads and is not committed.
-- **Frames:** `node scripts/extract-film-frames.mjs <clip.mp4>` has headless Chrome decode the clip, seek to 90 evenly spaced times and save `public/film/desktop/NNN.webp` (1600 × 900), `public/film/phone/NNN.webp` (540 × 960 centre crop) and `public/film/still.jpg` (the last frame, full size, for reduced motion). The script and the component share the frame count (FRAMES).
+- **Generation (11 December 2026):** Higgsfield Seedance 2.5, text-to-video, 16:9, 5 s, 720p, no audio. It was made in a claude.ai chat through the Higgsfield connector, on the user's free trial. The trial's unlimited allowance covers Seedance 2.5 only at 480p and 720p; 1080p would have cost 80 credits. The allowance isn't available through Claude Code's own MCP connection. The source is `Begins-in-near-total-warm-black-darkness.mp4` (1.2 MB, H.264, no audio track), kept in the user's Downloads and not committed.
+- **Frames:** `node scripts/extract-film-frames.mjs <clip.mp4>` has headless Chrome decode the clip, seek to 90 evenly spaced times and save three outputs:
+  - `public/film/desktop/NNN.webp`: 1280 × 720, 1.5 MB in all.
+  - `public/film/phone/NNN.webp`: a 405 × 720 centre crop, 0.7 MB in all.
+  - `public/film/still.jpg`: the last frame at 1280 × 720, shown under reduced motion.
+  The script and the component share the frame count (FRAMES).
+- **Checked:** the clip opens on near-black with a few drifting embers. It pushes through dark, ember-lit foreground shapes and ends on a long wooden table with tomatoes and greens, with golden-hour fields behind. No people, text or logos appear in any frame.
 
 ```text
 Begins in near-total warm-black darkness with a few glowing embers drifting. Slow, continuous dolly forward through the embers; they part to reveal a sunlit farm-to-table scene at golden hour: a long wooden table with fresh vegetables, green fields behind. Centered composition. One unbroken camera move, no cuts, no people, no text or logos. Warm amber and gold light, shallow depth of field, cinematic.
