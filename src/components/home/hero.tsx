@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Briefcase, Play, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import francePortrait from "../../../public/images/france-portrait.jpg";
 // Background-removed copy of the same photo (see docs/media.md): only its top shows, above the frame.
 import franceCutout from "../../../public/images/france-portrait-cutout.png";
@@ -141,15 +141,6 @@ export function HomeHero() {
                 <Image src={franceCutout} alt="" fill sizes="(max-width: 720px) 90vw, 420px" loading="eager" className="hero-card-photo" />
               </div>
             </div>
-
-            <p className="hero-chip hero-chip-founder hero-float" data-depth="1.3">
-              <Briefcase size={14} aria-hidden="true" />
-              <span>Founder, <span translate="no">TeamViser Co.</span></span>
-            </p>
-            <p className="hero-chip hero-chip-mentor hero-float" data-depth="0.8">
-              <Users size={14} aria-hidden="true" />
-              <span>Strategic mentor, <span translate="no">Go Negosyo</span></span>
-            </p>
 
             {/* Real stage footage: a silent, caption-free loop from her tourism talk; opens the full reel. */}
             <a className="hero-bubble hero-float" href="#reels-tourism" data-depth="1.8" data-cursor="Watch">
