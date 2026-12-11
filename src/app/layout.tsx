@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PointerEffects } from "@/components/motion/pointer-effects";
-import { CursorTrail } from "@/components/motion/cursor-trail";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -35,7 +34,6 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        <CursorTrail />
         <PointerEffects />
       </body>
     </html>
