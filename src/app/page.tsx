@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import franceAvatar from "../../public/images/france-avatar.jpg";
 import { HomeHero } from "@/components/home/hero";
-import { RoleMarquee } from "@/components/home/role-marquee";
 import { CareerJourney } from "@/components/home/career-journey";
 import { PillarStack } from "@/components/home/pillar-stack";
 import { PageTransition } from "@/components/motion/page-transition";
@@ -50,7 +49,6 @@ export default function Home() {
     <PageTransition>
       <main id="main-content" className="home">
         <HomeHero />
-        <RoleMarquee />
 
         <section className="manifesto shell" aria-label="About France">
           <p className="manifesto-text" data-scrub-words>

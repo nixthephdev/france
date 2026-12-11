@@ -43,14 +43,6 @@ export const topics = [
   },
 ];
 
-// Highlights drawn from the supplied LinkedIn Experience screenshots.
-export const highlights = [
-  { label: "United Nations", detail: "Sustainability Honorary Advisor" },
-  { label: "TEDx", detail: "Speaker, TEDxRizalStreetYouth" },
-  { label: "TeamViser Co.", detail: "Founder" },
-  { label: "Go Negosyo", detail: "Strategic Mentor" },
-];
-
 // From the supplied LinkedIn Education screenshot (two of three entries visible).
 export const education = [
   {

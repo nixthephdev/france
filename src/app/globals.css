@@ -51,7 +51,7 @@ html {
   scrollbar-color: var(--accent) var(--background);
 }
 body {
-  /* No animation (hero tilt, marquee tapes, pins) may ever add a horizontal scrollbar. Clip keeps sticky working. */
+  /* No animation (hero tilt, pins) may ever add a horizontal scrollbar. Clip keeps sticky working. */
   overflow-x: clip;
   margin: 0;
   background: var(--background);
@@ -696,18 +696,6 @@ html.has-cursor .cursor { display: block; }
 .invite-lede { max-width: 40ch; margin-top: 22px; font-size: clamp(18px, 1.6vw, 22px); color: var(--text-secondary); }
 @keyframes nudge-down { 50% { translate: 0 5px; } }
 
-/* Crossed tapes */
-.marquee { position: relative; z-index: 3; overflow: hidden; padding-block: 84px; }
-.marquee-band { width: 112%; margin-left: -6%; overflow: hidden; white-space: nowrap; }
-.marquee-band-primary { position: relative; z-index: 2; padding-block: 22px; background: var(--surface); color: var(--foreground); border-block: 1px solid var(--line); rotate: -2.4deg; }
-.marquee-band-secondary { margin-top: -18px; padding-block: 14px; background: linear-gradient(90deg, #f7c784, #f08a3a); color: var(--on-accent); rotate: 2deg; }
-.marquee-track { display: flex; width: max-content; }
-.marquee-half { display: flex; flex-shrink: 0; }
-.marquee-item { display: inline-flex; align-items: center; gap: 40px; padding-right: 40px; font: 400 clamp(30px, 3.6vw, 54px)/1.15 var(--font-display); letter-spacing: -0.02em; }
-.marquee-star { font-size: 0.45em; color: var(--accent); }
-.marquee-band-secondary .marquee-item { gap: 28px; padding-right: 28px; font: 700 clamp(14px, 1.2vw, 17px)/1.4 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
-.marquee-band-secondary .marquee-star { font-size: 1em; color: var(--on-accent); }
-
 /* Manifesto */
 .manifesto { padding-block: 120px 140px; }
 .manifesto-text { max-width: 24ch; font: 400 clamp(38px, 5.4vw, 84px)/1.1 var(--font-display); letter-spacing: -0.035em; }
@@ -890,7 +878,6 @@ html.has-cursor .cursor { display: block; }
   .door { min-height: 0; padding: 28px 24px; }
   .hero-glow::before { right: -70%; bottom: -40%; }
   .invite { margin: 8px; border-radius: 22px; }
-  .marquee { padding-block: 56px; }
   .manifesto { padding-block: 72px 88px; }
   .manifesto-text { font-size: clamp(32px, 9vw, 44px); }
   .stack-section { padding-block: 80px 56px; }

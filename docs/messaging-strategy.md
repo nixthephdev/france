@@ -22,7 +22,7 @@ Why this holds up: France brings together health, business and sustainability, a
 ## The homepage, section by section
 
 1. **Hero.** *Processing fluency:* a four-word promise, with the lede saying who it's for. *Authority at the point of decision:* the proof row (TEDx, the UN role, 3× Brand Messaging Champion) sits directly under the buttons. There are two clear doors: insights, the recorded primary action, and speaking.
-2. **Role marquee.** *Mere exposure:* her roles repeat as the page begins to move, so they become familiar.
+2. **Role marquee (removed 11 December 2026).** *Mere exposure:* her roles repeated as the page began to move. The tapes were dropped to match France's "minimalist" brief, because the hero already names her roles.
 3. **Story and numbers.** *Narrative and liking:* the line from nurse to strategist makes her human. *The specificity effect:* 17 roles, 14 organisations, 3 Global Goals and 3× champion persuade (role and organisation counts are computed from experience.ts) more than adjectives like "experienced" or "passionate".
 4. **Career journey.** *Consistency:* five chapters with one thread (care for people) make the career read as a deliberate path. It comes before the offer, so trust is built before the ask.
 5. **Three ways to work together.** *Self-selection:* each visitor finds their own door, which cuts the choice overload described by Hick's law. *The isolation (Von Restorff) effect:* the amber speaking card stands apart as the default.
