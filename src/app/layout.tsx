@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "TEDx speaker and UN Sustainability Honorary Advisor helping businesses grow in ways that are good for people and the planet.",
 };
-export const viewport: Viewport = { themeColor: "#0a0807" };
+export const viewport: Viewport = { themeColor: "#f6f1ea" };
 
 export default function RootLayout({
   children,
