@@ -14,12 +14,18 @@ const hanken = localFont({
 });
 
 export const metadata: Metadata = {
+  // Link previews use app/opengraph-image.jpg, and each page's own title and description fill the og: and twitter:
+  // tags (so no title is set below). On Vercel, Next.js supplies the deployment's address for the image link;
+  // when hosting elsewhere, NEXT_PUBLIC_SITE_URL must be the live address (see .env.example).
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: {
     default: "Oh France | Olga France Blas-Obias, TEDx Speaker & Growth Strategist",
     template: "%s | Oh France",
   },
   description:
     "TEDx speaker and UN Sustainability Honorary Advisor helping businesses grow in ways that are good for people and the planet.",
+  openGraph: { type: "website", siteName: "Oh France" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#f6f1ea" };
 

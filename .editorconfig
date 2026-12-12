@@ -9,3 +9,7 @@ indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+# Next.js reads these whole into og:image:alt, so a final newline would end up inside the tag.
+[*.alt.txt]
+insert_final_newline = false
