@@ -66,7 +66,7 @@ export default function Home() {
           <ul className="door-grid" data-reveal="stagger">
             {doors.map((door) => (
               <li key={door.title}>
-                <Link className={door.featured ? "door door-featured" : "door"} href={door.href} data-cursor="Go">
+                <Link className={door.featured ? "door door-featured" : "door"} href={door.href}>
                   <span className="door-for">{door.audience}</span>
                   <h3>{door.title}</h3>
                   <p>{door.text}</p>
@@ -93,7 +93,7 @@ export default function Home() {
           <ol className="journal-list" data-reveal="stagger">
             {articles.map((article, index) => (
               <li key={article.slug}>
-                <Link className="journal-row" href={"/insights/" + article.slug} data-cursor="Read">
+                <Link className="journal-row" href={"/insights/" + article.slug}>
                   <span className="journal-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <span className="journal-category">{article.category}</span>
                   <div className="journal-copy">
@@ -117,7 +117,7 @@ export default function Home() {
               <span><strong translate="no">Olga France Blas-Obias</strong><span>Speaker, advisor and mentor</span></span>
             </div>
             <div className="invite-actions">
-              <Link className="invite-button" href="/contact" data-magnetic="0.4" data-cursor="Say hello">
+              <Link className="invite-button" href="/contact" data-magnetic="0.4">
                 <span>Say hello</span>
                 <ArrowUpRight size={28} aria-hidden="true" />
               </Link>

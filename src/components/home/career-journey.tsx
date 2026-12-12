@@ -183,7 +183,7 @@ export function CareerJourney() {
                       style={{ objectPosition: chapter.photo.position }}
                     />
                     {chapter.photo.watch && (
-                      <a className="journey-watch" href={chapter.photo.watch} data-cursor="Watch">
+                      <a className="journey-watch" href={chapter.photo.watch}>
                         <Play size={16} aria-hidden="true" />Watch the talk
                       </a>
                     )}
@@ -196,7 +196,7 @@ export function CareerJourney() {
 
           <div className="journey-panel journey-outro">
             <p>Every role, date and responsibility, in full.</p>
-            <Link className="journey-outro-link" href="/about#experience" data-cursor="Open" data-magnetic="0.2">
+            <Link className="journey-outro-link" href="/about#experience" data-magnetic="0.2">
               Her full background<ArrowUpRight size={26} aria-hidden="true" />
             </Link>
           </div>

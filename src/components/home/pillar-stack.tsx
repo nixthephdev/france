@@ -48,7 +48,7 @@ export function PillarStack() {
       <ol className="stack-list">
         {topics.map((topic, index) => (
           <li className="stack-card" key={topic.slug} style={{ "--index": index } as React.CSSProperties}>
-            <Link className={`stack-card-inner tone-${tones[index % tones.length]}`} href={"/insights?topic=" + topic.slug} data-cursor="Explore">
+            <Link className={`stack-card-inner tone-${tones[index % tones.length]}`} href={"/insights?topic=" + topic.slug}>
               <span className="stack-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div className="stack-body">
                 <h3>{topic.label}</h3>

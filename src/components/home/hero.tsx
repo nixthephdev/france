@@ -146,7 +146,7 @@ export function HomeHero() {
             </div>
 
             {/* Real stage footage: a silent, caption-free loop from her tourism talk; opens the full reel. */}
-            <a className="hero-bubble hero-float" href="#reels-tourism" data-depth="1.8" data-cursor="Watch">
+            <a className="hero-bubble hero-float" href="#reels-tourism" data-depth="1.8">
               <video src="/videos/france-hero-loop.mp4" poster={bubblePoster} muted loop playsInline preload="none" aria-hidden="true" />
               <span className="hero-bubble-label"><Play size={12} aria-hidden="true" />Watch her speak</span>
             </a>

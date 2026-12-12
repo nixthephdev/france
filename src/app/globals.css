@@ -581,31 +581,6 @@ section[id] { scroll-margin-top: 28px; }
 
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); }
 
-/* Custom cursor: the root blends (difference) so the white shapes invert whatever is beneath. */
-.cursor { position: fixed; inset: 0; z-index: 999; display: none; pointer-events: none; mix-blend-mode: difference; transition: opacity 250ms; }
-html.has-cursor .cursor { display: block; }
-.cursor[data-visible="false"], .cursor[data-state="hidden"] { opacity: 0; }
-.cursor[data-state="label"] { mix-blend-mode: normal; }
-.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; will-change: transform; }
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; transition: opacity 200ms; }
-.cursor-ring-shape {
-  --size: 38px;
-  position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2);
-  display: grid; place-items: center; width: var(--size); height: var(--size);
-  border: 1px solid #fff; border-radius: 50%;
-  transition: width 500ms var(--ease-expo), height 500ms var(--ease-expo), left 500ms var(--ease-expo), top 500ms var(--ease-expo), background-color 300ms, border-color 300ms, scale 300ms var(--ease-expo);
-}
-.cursor[data-state="link"] .cursor-ring-shape { --size: 64px; background: #fff; }
-.cursor[data-state="link"] .cursor-dot, .cursor[data-state="label"] .cursor-dot { opacity: 0; }
-.cursor[data-state="label"] .cursor-ring-shape { --size: 104px; background: var(--gold); border-color: var(--gold); box-shadow: 0 10px 30px #0d1b2933; }
-.cursor[data-pressed="true"] .cursor-ring-shape { scale: 0.85; }
-.cursor-label { opacity: 0; color: var(--on-accent); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: opacity 200ms; }
-.cursor[data-state="label"] .cursor-label { opacity: 1; transition-delay: 120ms; }
-@media (pointer: fine) {
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-  html.has-cursor :is(input, textarea, select, video) { cursor: auto !important; }
-}
-
 /* Hero: a rounded ember-lit panel with a two-tone headline and a portrait card.
    On scroll the panel tips back in 3D (hero.tsx); the glow breathes on its own. */
 .hero { position: relative; height: 100svh; min-height: 680px; max-height: 1100px; margin-top: calc(var(--header-h) * -1); padding: 12px; }
