@@ -29,7 +29,7 @@
 }
 /* Ember panels: dark islands on the light page keep the original Ember tokens, so everything inside them
    renders as before. */
-.hero, .invite, .site-header, .contact-section, .tone-ink {
+.hero, .invite, .site-header, .contact-section, .tone-ink, .menu-panel {
   --background: #0a0807;
   --foreground: #f5f0e8;
   --text-secondary: #a1978b;
@@ -164,7 +164,32 @@ section[id] { scroll-margin-top: 28px; }
 .header-contact:hover { background: var(--accent-hover); }
 .header-contact[aria-current="page"] { outline: 1px solid var(--accent); outline-offset: 3px; }
 .header-contact[aria-current="page"]:focus-visible, .header-contact:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
-.mobile-menu-button { display: none; }
+/* Phone menu button, and its twin in the open panel: a label and two strokes in a gold disc that cross on Close. */
+.menu-trigger, .menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 180ms var(--ease-out);
+}
+.menu-trigger { display: none; }
+.menu-trigger:hover, .menu-close:hover { background: #ffffff12; }
+.menu-trigger:focus-visible, .menu-close:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.menu-icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px -4px #f08a3a99; }
+.menu-icon i { position: absolute; top: 50%; left: 50%; width: 12px; height: 1.5px; margin: -0.75px 0 0 -6px; border-radius: 2px; background: var(--on-accent); transition: transform 450ms var(--ease-expo), width 450ms var(--ease-expo); }
+.menu-trigger .menu-icon i:first-child { transform: translateY(-2.5px); }
+.menu-trigger .menu-icon i:last-child { width: 8px; transform: translate(4px, 2.5px); }
+.menu-trigger:hover .menu-icon i:last-child { width: 12px; transform: translate(0, 2.5px); }
+.menu-close .menu-icon i:first-child { transform: rotate(45deg); }
+.menu-close .menu-icon i:last-child { transform: rotate(-45deg); }
 
 .reading-button, .ghost-button {
   display: inline-flex;
@@ -327,14 +352,62 @@ section[id] { scroll-margin-top: 28px; }
 .footer-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 .footer-links a:hover { text-decoration: underline; }
 
-.mobile-navigation { background: var(--background); color: var(--foreground); padding: 32px 25px; overflow-y: auto; overscroll-behavior: contain; }
-.mobile-navigation [data-slot="sheet-header"] { padding: 20px 0; }
-.menu-title { font: 400 35px/1.2 var(--font-display); letter-spacing: -0.025em; }
-.mobile-navigation nav { display: grid; margin-top: 15px; }
-.mobile-navigation nav a { display: flex; justify-content: space-between; align-items: center; min-height: 65px; font-size: 23px; border-bottom: 1px solid var(--line); }
-.mobile-navigation nav a:hover { color: var(--accent-ink); }
-.mobile-navigation nav a[aria-current="page"] { color: var(--accent-ink); font-weight: 600; }
-.mobile-navigation > button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; top: 6px; right: 6px; }
+/* Phone menu (site-interactions.tsx): the header pill unfolds into a full-screen ember panel. On phones the pill
+   is 58px tall at 14px from the top and 12px from each side; the panel sits 12px in, so its top bar (60px, 2px
+   down) puts the brand and the Close pill exactly over the header's brand and Menu pill. */
+.menu-overlay { position: fixed; inset: 0; z-index: 60; background: #0a080780; }
+.menu-panel { position: fixed; inset: 12px; z-index: 61; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--panel-edge); border-radius: 28px; background: #0e0b09; outline: none; }
+.menu-glow { position: absolute; z-index: -1; inset: 0; pointer-events: none; transform-origin: 100% 100%; }
+/* The ember blooms from the bottom-right corner. Its bright core sits just outside the corner, so the text over
+   the glow (her role, the contact pills) stays on the darker outer rings. */
+.menu-glow::before { content: ""; position: absolute; width: 560px; aspect-ratio: 1; right: -280px; bottom: -300px; background: var(--ember); animation: glow-breathe 12s ease-in-out infinite alternate; }
+.menu-glow::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff1f 1px, transparent 1.5px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(80% 45% at 100% 0%, #000, transparent 75%); mask-image: radial-gradient(80% 45% at 100% 0%, #000, transparent 75%); }
+.menu-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 2px 6px 0 20px; }
+.menu-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }
+/* Auto margins centre the links between the top bar and the signature; on short screens they collapse and it scrolls. */
+.menu-main { margin-block: auto; }
+.menu-title { margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); }
+.menu-nav ol { margin: 0; padding: 0; list-style: none; }
+.menu-nav a { display: flex; align-items: center; gap: 14px; padding-block: 5px; color: var(--foreground); -webkit-tap-highlight-color: transparent; }
+.menu-index { flex: none; width: 20px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted-ink); transition: color 200ms var(--ease-out); }
+/* The mask: each label rises out of its own line when the menu opens. The end padding leaves room for the
+   current page's dot and its glow; the hover nudge moves the mask itself, so nothing gets clipped. */
+.menu-label { display: block; overflow: hidden; padding-block: 0.04em 0.1em; padding-inline-end: 18px; transition: translate 450ms var(--ease-expo); }
+.menu-label > span { display: block; font: 500 clamp(40px, 12.4vw, 60px)/1 var(--font-display); letter-spacing: -0.045em; transition: color 200ms var(--ease-out); }
+.menu-nav a[aria-current="page"] :is(.menu-index, .menu-label > span) { color: var(--accent); }
+/* The current page carries the brand's ember dot. */
+.menu-nav a[aria-current="page"] .menu-label > span::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 12px; vertical-align: 0.22em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe0ad, #f08a3a 70%); box-shadow: 0 0 12px #f08a3acc; }
+.menu-arrow { flex: none; margin-left: auto; color: var(--accent); opacity: 0; translate: -6px 6px; transition: opacity 250ms var(--ease-out), translate 450ms var(--ease-expo); }
+.menu-nav a:is(:hover, :focus-visible, :active) .menu-label { translate: 8px 0; }
+.menu-nav a:is(:hover, :focus-visible, :active) .menu-arrow { opacity: 1; translate: 0 0; }
+@media (hover: hover) { .menu-nav ol:hover a:not(:hover) .menu-label > span { color: var(--muted-ink); } }
+.menu-foot { display: grid; gap: 18px; padding-top: 32px; }
+.menu-foot .contact-person { margin: 0; }
+.menu-foot .contact-avatar { width: 52px; height: 52px; }
+.menu-contact { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1px solid #ffffff1f; border-radius: 999px; background: #0e0b09b8; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; font-weight: 600; transition: border-color 180ms var(--ease-out); }
+.menu-contact a:hover { border-color: var(--accent); }
+.menu-contact a:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+/* Opening: the panel grows down out of the header pill, the glow blooms, then the labels rise in turn.
+   Closing folds it back into the pill. Radix keeps the panel mounted until the fold's animationend. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-overlay[data-state="open"] { animation: menu-fade-in 450ms var(--ease-out) both; }
+  .menu-overlay[data-state="closed"] { animation: menu-fade-out 480ms var(--ease-out) both; }
+  .menu-panel[data-state="open"] { animation: menu-unfold 820ms var(--ease-curtain) both; }
+  .menu-panel[data-state="closed"] { animation: menu-fold 520ms var(--ease-curtain) both; }
+  .menu-panel[data-state="open"] .menu-glow { animation: menu-glow-in 1.8s var(--ease-expo) 150ms both; }
+  .menu-panel[data-state="open"] .menu-label > span { animation: menu-rise 1s var(--ease-expo) both; animation-delay: calc(260ms + var(--i) * 60ms); }
+  .menu-panel[data-state="open"] :is(.menu-title, .menu-index) { animation: menu-fade-in 700ms var(--ease-out) both; animation-delay: calc(380ms + var(--i, 0) * 60ms); }
+  .menu-panel[data-state="open"] .menu-foot { animation: menu-rise-soft 900ms var(--ease-expo) 560ms both; }
+  .menu-panel[data-state="closed"] .menu-body { animation: menu-fade-out 240ms var(--ease-out) both; }
+}
+@keyframes menu-unfold { from { clip-path: inset(2px 0 calc(100% - 60px) 0 round 29px); } to { clip-path: inset(0 round 28px); } }
+@keyframes menu-fold { from { clip-path: inset(0 round 28px); } to { clip-path: inset(2px 0 calc(100% - 60px) 0 round 29px); } }
+@keyframes menu-rise { from { translate: 0 110%; } }
+@keyframes menu-rise-soft { from { opacity: 0; translate: 0 18px; } }
+@keyframes menu-fade-in { from { opacity: 0; } }
+@keyframes menu-fade-out { to { opacity: 0; } }
+@keyframes menu-glow-in { from { opacity: 0; scale: 0.6; } }
 .reading-page { padding-block: 55px 85px; min-height: 60vh; }
 .reading-page > h1, .reading-intro h1 { font-size: clamp(48px, 6vw, 80px); margin-bottom: 20px; color: var(--foreground); }
 .reading-intro { max-width: 65ch; font-size: 21px; line-height: 1.6; color: var(--text-secondary); }
@@ -453,8 +526,7 @@ section[id] { scroll-margin-top: 28px; }
 }
 @media (max-width: 850px) {
   .desktop-navigation, .header-contact { display: none; }
-  .mobile-menu-button { display: inline-flex; gap: 9px; min-height: 44px; border-radius: 999px; font-size: 15px; background: transparent; color: inherit; }
-  .mobile-menu-button:hover { background: #ffffff14; }
+  .menu-trigger { display: inline-flex; }
   .site-header { width: calc(100% - 24px); justify-content: space-between; }
   .section-space { padding-block: 72px; }
   .about-section, .projects-section { gap: 40px; }
@@ -463,7 +535,6 @@ section[id] { scroll-margin-top: 28px; }
 }
 @media (max-width: 720px) {
   .shell { width: calc(100% - 40px); }
-  .mobile-menu-button { padding-inline: 14px; }
   .reading-button, .ghost-button { min-height: 50px; padding: 12px 18px; font-size: 15px; }
   .reel-introduction { flex-direction: column; align-items: start; gap: 18px; margin-bottom: 30px; }
   .reel-grid { gap: 38px; max-width: 350px; }

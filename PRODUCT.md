@@ -52,6 +52,8 @@ On 12 December 2026, before France's first review, four fixes. The idea-card tit
 
 The same day, the first deploy showed the hero tilt was broken, not just strong. Its 3D perspective had been animating up from zero with the scroll, so the slightest scroll bent the panel into a steep trapezoid. The perspective is now fixed, and the panel starts flat and leans back gradually.
 
+Later that day the user dropped the custom cursor as unnecessary; they had taken it for a glitch in a screenshot. The magnetic buttons stay. The phone menu was a stock slide-in drawer that looked generic. It is now the header pill unfolding into a full-screen ember panel, with large numbered links that rise in turn and the current page in gold with the brand's ember dot. Her avatar sits at the foot with email and LinkedIn.
+
 ## Open Decisions
 
 Display name: on 10 December 2026 the user said France prefers "Oh France" or "Mrs O" over plain "France". "Oh France" is her verified Facebook page name ("Misis O" is its alternate name, and her Instagram is misis_o.france). It is now the site's brand: the header and footer wordmark, the mobile menu, page titles and an amber "O" favicon. Body copy still calls her France, and her full name stays for credibility. Whether to use "Misis O" anywhere awaits France's confirmation. Final biography and article copy, publication cadence, project evidence and the production domain remain unconfirmed. The messaging strategy recommends making "Invite France to speak" the hero's primary action until France's real articles replace the sample previews. That is awaiting the user's decision.
