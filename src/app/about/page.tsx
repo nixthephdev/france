@@ -96,19 +96,19 @@ export default function AboutPage() {
         <p className="section-intro">A few moments from France’s event album and everyday life. She also runs for causes: in 2021 she completed World Vision’s Global 6K for Water, covering 60.1 km.</p>
         <div className="moments-grid">
           <figure>
-            <div className="moment-photo-frame"><Image src={franceSummit} alt="France facing the ASEAN Business & Investment Summit 2026 display" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <div className="moment-photo-frame"><Image src={franceSummit} alt="France facing the ASEAN Business & Investment Summit 2026 display" fill sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 22vw" className="moment-photo" /></div>
             <figcaption>At the ASEAN Business & Investment Summit 2026.</figcaption>
           </figure>
           <figure>
-            <div className="moment-photo-frame"><Image src={franceTrack} alt="France smiling on an outdoor running track" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <div className="moment-photo-frame"><Image src={franceTrack} alt="France smiling on an outdoor running track" fill sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 22vw" className="moment-photo" /></div>
             <figcaption>A moment at the running track.</figcaption>
           </figure>
           <figure>
-            <div className="moment-photo-frame"><Image src={franceBw} alt="Black-and-white portrait of France smiling" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <div className="moment-photo-frame"><Image src={franceBw} alt="Black-and-white portrait of France smiling" fill sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 22vw" className="moment-photo" /></div>
             <figcaption>A portrait in black and white.</figcaption>
           </figure>
           <figure>
-            <div className="moment-photo-frame"><Image src={franceOutdoors} alt="France smiling outdoors in a blue and white patterned dress" fill sizes="(max-width: 720px) 90vw, 40vw" className="moment-photo" /></div>
+            <div className="moment-photo-frame"><Image src={franceOutdoors} alt="France smiling outdoors in a blue and white patterned dress" fill sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 22vw" className="moment-photo" /></div>
             <figcaption>Outdoors, in the sun.</figcaption>
           </figure>
         </div>

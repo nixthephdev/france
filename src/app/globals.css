@@ -220,7 +220,7 @@ section[id] { scroll-margin-top: 28px; }
 .reel-error a { text-decoration: underline; }
 .speaking-page .reel-section { margin-top: 80px; }
 .personal-moments { border-top: 1px solid var(--line); margin-top: 80px; }
-.moments-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 920px; margin-top: 36px; }
+.moments-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
 .moment-photo-frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; background: var(--surface); }
 .moment-photo { object-fit: cover; }
 .moments-grid figcaption { margin-top: 14px; font-size: 14px; color: var(--text-secondary); }
@@ -449,6 +449,7 @@ section[id] { scroll-margin-top: 28px; }
   .site-header { gap: 14px; }
   .about-section, .projects-section { gap: 60px; }
   .contact-section { padding: 42px; }
+  .moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 850px) {
   .desktop-navigation, .header-contact { display: none; }
