@@ -84,7 +84,7 @@ export default function Home() {
         <section className="journal shell" id="journal" aria-labelledby="insights-title">
           <div className="journal-heading">
             <div>
-              <p className="eyebrow" data-reveal>The journal</p>
+              <p className="eyebrow" data-reveal>Thought leadership</p>
               <h2 id="insights-title" data-split>Practical ideas on growth <span className="tone-muted">that does good.</span></h2>
             </div>
             <Link className="text-link" href="/insights" data-reveal>View all insights<ArrowRight size={18} aria-hidden="true" /></Link>

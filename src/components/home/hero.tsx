@@ -151,7 +151,7 @@ export function HomeHero() {
         </div>
 
         <div className="hero-foot shell hero-fade">
-          <p>Entrepreneurship · Strategy · Sustainability · Mentorship</p>
+          <p>Entrepreneurship · Strategy · Sustainability · Mentorship · Thought leadership</p>
           <p className="hero-scroll">
             Scroll to explore<ArrowDown size={16} aria-hidden="true" />
           </p>
