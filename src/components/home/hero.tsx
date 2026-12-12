@@ -37,10 +37,13 @@ export function HomeHero() {
         // Scroll away: on wide screens the panel tips back in 3D; on phones it sinks and shrinks (lighter on the GPU).
         const away = gsap.timeline({ scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
         if (wide) {
+          // Lean back from the bottom edge: the top recedes, so nothing swings wider than the screen
+          // (a top pivot pushed the bottom edge past the viewport and flashed a horizontal scrollbar).
+          // The perspective is set once, outside the tween: tweened up from 0 it started tiny, so the first
+          // pixel of scroll snapped the panel into a steep trapezoid.
+          gsap.set(".hero-panel", { transformPerspective: 1800, transformOrigin: "50% 100%" });
           away
-            // Lean back from the bottom edge: the top recedes, so nothing swings wider than the screen
-            // (a top pivot pushed the bottom edge past the viewport and flashed a horizontal scrollbar).
-            .to(".hero-panel", { rotationX: 14, scale: 0.86, transformPerspective: 1800, transformOrigin: "50% 100%", ease: "none" }, 0)
+            .to(".hero-panel", { rotationX: 14, scale: 0.86, ease: "none" }, 0)
             .to(".hero-inner", { autoAlpha: 0.2, ease: "none" }, 0);
         } else {
           away
